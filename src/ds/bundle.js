@@ -466,7 +466,7 @@
     return h('ol', { className: cx('inc-next', props.className) }, (props.steps || []).map(function (s, i) {
       return h('li', { key: i, className: cx('inc-next__item', s.done && 'inc-next__item--done') },
         h('span', { className: 'inc-next__dot', 'aria-hidden': 'true' }, s.done ? h(Icon, { name: 'check', size: 14, strokeWidth: 3 }) : String(i + 1)),
-        h('div', null, s.when ? h('div', { className: 'inc-next__when' }, s.when) : null, h('h3', { className: 'inc-h2 inc-next__title' }, s.title), s.body ? h('p', { className: 'inc-next__body' }, s.body) : null));
+        h('div', null, s.when ? h('div', { className: 'inc-next__when' }, s.when) : null, h('h2', { className: 'inc-h2 inc-next__title' }, s.title), s.body ? h('p', { className: 'inc-next__body' }, s.body) : null));
     }));
   }
 

@@ -100,7 +100,7 @@ for (const p of pages) {
 ${pixel}
 </head>
 <body>
-<div id="app" data-page="${p.page}" data-start="${start}">${html}</div>
+<main id="app" data-page="${p.page}" data-start="${start}">${html}</main>
 <script src="${assets.vendor}" defer></script>
 <script src="${assets.ds}" defer></script>
 <script src="${assets.site}" defer></script>

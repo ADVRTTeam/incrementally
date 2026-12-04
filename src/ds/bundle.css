@@ -405,7 +405,7 @@
 .inc-glow--soft span { opacity: .5; }
 .inc-glow--soft span:nth-child(2) { display: none; }
 .inc-section--glow { position: relative; overflow: hidden; }
-.inc-hero > .inc-container, .inc-section--glow > .inc-container { position: relative; z-index: 1; }
+.inc-hero > .inc-container, .inc-section--glow > .inc-container { position: relative; }
 @keyframes inc-drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(10%, 12%, 0) scale(1.18); } }
 @keyframes inc-drift-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-12%, -10%, 0) scale(.92); } }
 @media (prefers-reduced-motion: reduce) { .inc-glow span { animation: none; } }
