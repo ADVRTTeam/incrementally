@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /book/
+Disallow: /thanks/
+Disallow: /__forms.html
+Sitemap: https://incrementally.io/sitemap.xml

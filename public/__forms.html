@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Form definitions</title><meta name="robots" content="noindex"></head>
+  <body>
+    <!-- Static skeleton so Netlify registers the "lead" form; the page itself posts here by AJAX. -->
+    <form name="lead" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="lead" />
+      <input type="hidden" name="subject" value="New lead from incrementally.io (%{submissionId})" />
+      <input name="bot-field" />
+      <input name="name" type="text" />
+      <input name="email" type="email" />
+      <input name="phone" type="tel" />
+      <input name="pays" type="text" />
+      <input name="volume" type="text" />
+      <input name="pain" type="text" />
+      <input name="page" type="text" />
+      <input name="submittedAt" type="text" />
+    </form>
+  </body>
+</html>

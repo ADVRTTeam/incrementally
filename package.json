@@ -1,0 +1,25 @@
+{
+  "name": "incrementally-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "incrementally.io landing page funnel: landing, booking and thank-you pages pre-rendered from the Incrementally design system.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "NODE_ENV=development node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "lighthouse": "^13.7.0"
+  }
+}
