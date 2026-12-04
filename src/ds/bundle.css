@@ -161,8 +161,8 @@
 .inc-stepbar__seg::after { content: ""; display: block; height: 100%; width: 0; background: var(--signal); transition: width .3s ease; }
 .inc-stepbar__seg--done::after { width: 100%; }
 .inc-stepbar__seg--current::after { width: 50%; }
-.inc-stepbar--shimmer .inc-stepbar__track { position: relative; }
-.inc-stepbar--shimmer .inc-stepbar__track::after { content: ""; position: absolute; inset: -2px 0; background: linear-gradient(90deg, transparent 0, rgba(255, 255, 255, .55) 50%, transparent 100%); transform: translateX(-100%); animation: inc-shimmer .9s ease-out 1; pointer-events: none; }
+.inc-stepbar--shimmer .inc-stepbar__track { position: relative; overflow: hidden; }
+.inc-stepbar--shimmer .inc-stepbar__track::after { content: ""; position: absolute; inset: -2px 0; background: linear-gradient(90deg, transparent 0, rgba(255, 255, 255, .55) 50%, transparent 100%); transform: translateX(-100%); animation: inc-shimmer .9s ease-out 1 forwards; pointer-events: none; }
 @keyframes inc-shimmer { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .inc-stepbar--shimmer .inc-stepbar__track::after { animation: none; display: none; } }
 
