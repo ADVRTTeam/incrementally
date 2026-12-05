@@ -492,9 +492,9 @@
     landing: {
       hero: {
         layout: 'stack',
-        eyebrow: 'For building surveyors buying comparison-site leads',
-        headline: 'Win the surveys you’re already paying for. Only pay when you win.',
-        highlight: 'Only pay when you win.',
+        eyebrow: 'For Building Surveyors looking to win more instructions in 2027',
+        headline: 'Win more surveys from the leads you’re already paying for, without being tied to your phone',
+        highlight: 'without being tied to your phone',
         subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no contract: just a percentage of the work we win.',
         proof: ['40+ surveyors already with the team', 'Every lead called in under 5 minutes', 'No retainer, no contract']
       },
