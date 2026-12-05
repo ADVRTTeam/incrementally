@@ -56,7 +56,7 @@ await page.locator('.inc-form-modal').getByLabel('Email').fill('test@example.co.
 await page.locator('.inc-form-modal').getByLabel('Mobile number').fill('07700900000');
 const lastStep = await page.locator('.inc-form-modal .inc-stepbar__meta').innerText();
 await page.screenshot({ path: path.join(out, 'funnel-2-details.png') });
-await page.locator('.inc-form-modal').getByRole('button', { name: /Show me the numbers/ }).click();
+await page.locator('.inc-form-modal').getByRole('button', { name: /See if you qualify/ }).click();
 await page.waitForURL(/\/book\/?$/, { timeout: 8000 });
 await page.waitForLoadState('networkidle');
 await page.getByRole('radio', { name: /^Wed/ }).click();

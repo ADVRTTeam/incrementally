@@ -496,7 +496,7 @@
         headline: 'Win more surveys from the leads you’re already paying for, without being tied to your phone',
         highlight: 'without being tied to your phone',
         subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no contract: just a percentage of the work we win.',
-        proof: ['40+ surveyors already with the team', 'Every lead called in under 5 minutes', 'No retainer, no contract']
+        proof: ['40+ surveyors already with the team', 'Every lead called in under 5 minutes', 'All leads handled by real humans based in the UK', 'No retainer, no contract']
       },
       form: {
         questions: [
@@ -513,7 +513,7 @@
             { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', inputMode: 'email', placeholder: 'jane@yourfirm.co.uk' },
             { name: 'phone', label: 'Mobile number', type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '07700 900000' }
           ],
-          submitLabel: 'Show me the numbers',
+          submitLabel: 'See if you qualify',
           consent: 'By continuing you agree to be contacted about your enquiry. No newsletters, no list. See our privacy policy.'
         },
         micro: ['Takes 30 seconds', 'No retainer', 'No contract'],
