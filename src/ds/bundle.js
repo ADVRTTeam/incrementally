@@ -299,13 +299,21 @@
   }
 
   /* ---------- Landing sections ---------- */
+  function headlineParts(headline, highlight) {
+    var text = String(headline || '');
+    if (!highlight || text.indexOf(highlight) === -1) { return text; }
+    var i = text.indexOf(highlight);
+    var before = text.slice(0, i), after = text.slice(i + highlight.length);
+    return [before || null, h('mark', { key: 'hl', className: 'inc-hl' }, highlight), after.charAt(0) === ' ' && !before ? h('br', { key: 'br' }) : null, after.replace(/^ /, '')];
+  }
+
   function Hero(props) {
     return h('section', { className: cx('inc-hero', props.className), id: props.id },
       props.glow !== false ? h('div', { className: 'inc-glow', 'aria-hidden': 'true' }, h('span'), h('span')) : null,
       h('div', { className: 'inc-container inc-hero__grid' },
         h('div', { className: 'inc-hero__copy' },
           props.eyebrow ? h('div', null, h(Eyebrow, { live: props.live !== false, tone: 'signal' }, props.eyebrow)) : null,
-          h('h1', { className: 'inc-display-1' }, props.headline),
+          h('h1', { className: 'inc-display-1' }, headlineParts(props.headline, props.highlight)),
           props.subhead ? h('p', { className: 'inc-body-lg inc-hero__sub' }, props.subhead) : null,
           props.proof ? h('ul', { className: 'inc-hero__proof' }, props.proof.map(function (p, i) { return h('li', { key: i }, h(Icon, { name: 'check', size: 16 }), p); })) : null),
         h('div', { className: 'inc-hero__form' }, props.children,
@@ -485,6 +493,7 @@
       hero: {
         eyebrow: 'For surveyors buying comparison-site leads',
         headline: 'Building surveyors: stop paying for leads someone else wins.',
+        highlight: 'Building surveyors:',
         subhead: 'We take every lead you already pay for, get a trained closer on the phone in under 5 minutes, and book the survey straight into your diary. No retainer. You pay a percentage of the work we win.',
         proof: ['40+ surveyors already with the team', 'Every lead called in under 5 minutes', 'No retainer, no contract']
       },
@@ -615,7 +624,7 @@
     var L = c.landing;
     return h('div', { className: cx('inc-page', props.sticky !== false && 'inc-page--sticky', props.className) },
       h(TopBar, { note: c.brand.topbarNote, cta: c.brand.topbarCta }),
-      h(Hero, { eyebrow: L.hero.eyebrow, headline: L.hero.headline, subhead: L.hero.subhead, proof: L.hero.proof, image: L.hero.image },
+      h(Hero, { eyebrow: L.hero.eyebrow, headline: L.hero.headline, highlight: L.hero.highlight, subhead: L.hero.subhead, proof: L.hero.proof, image: L.hero.image },
         h(LeadForm, merge(L.form, { id: 'fit', onSubmit: props.onSubmit, scrollOnStep: props.scrollOnStep }))),
       L.logos ? h(Section, { tight: true }, h(LogoStrip, L.logos)) : null,
       h(Section, { tight: true }, h(ProofStrip, { items: L.proof })),
