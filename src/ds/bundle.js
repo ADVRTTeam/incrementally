@@ -482,7 +482,7 @@
         eyebrow: 'For surveyors buying comparison-site leads',
         headline: 'Building surveyors: stop paying for leads someone else wins.',
         subhead: 'We take every lead you already pay for, get a trained closer on the phone in under 5 minutes, and book the survey straight into your diary. No retainer. You pay a percentage of the work we win.',
-        proof: ['40+ surveyors already with the team', 'Up to 40% of shared leads booked', 'No retainer, no contract']
+        proof: ['40+ surveyors already with the team', 'Every lead called in under 5 minutes', 'No retainer, no contract']
       },
       form: {
         questions: [
@@ -516,7 +516,7 @@
       },
       proof: [
         { value: '40+', label: 'Surveyors with the team', note: 'Firms across the UK already running their leads through us.' },
-        { value: '40%', label: 'Shared leads booked', note: 'Up to 40% of comparison-site leads turned into booked surveys.' },
+        { value: '5 min', label: 'Or less to the first call', note: 'A trained closer rings every lead inside five minutes, then chases it for at least two weeks.' },
         { value: '£0', label: 'Retainer', note: 'No set-up fee, no monthly fee. A percentage of the work we win.' }
       ],
       how: {
@@ -593,7 +593,7 @@
         sub: '',
         slides: [
           { firm: '[Firm A]', region: '[Region]', before: { value: '12', label: 'surveys a month before' }, after: { value: '31', label: 'surveys a month after' }, quote: '[One line from the surveyor.]' },
-          { firm: '[Firm B]', region: '[Region]', before: { value: '9%', label: 'of shared leads booked' }, after: { value: '38%', label: 'of shared leads booked' }, quote: '[One line from the surveyor.]' },
+          { firm: '[Firm B]', region: '[Region]', before: { value: '6h', label: 'a week on the phone before' }, after: { value: '0h', label: 'a week on the phone after' }, quote: '[One line from the surveyor.]' },
           { firm: '[Firm C]', region: '[Region]', before: { value: '4h', label: 'to first call, on average' }, after: { value: '6m', label: 'to first call, on average' }, quote: '[One line from the surveyor.]' }
         ]
       }
