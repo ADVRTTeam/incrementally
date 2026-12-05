@@ -495,7 +495,7 @@
         eyebrow: 'For Building Surveyors looking to win more instructions in 2027',
         headline: 'Win more surveys from the leads you’re already paying for, without being tied to your phone',
         highlight: 'without',
-        subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no contract: just a percentage of the work we win.',
+        subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no contract: you pay only when we deliver.',
         proof: ['40+ surveyors already trust us to deliver', 'Every lead called in under 5 minutes', 'All leads handled by real humans based in the UK', 'No retainer, no contract']
       },
       form: {
