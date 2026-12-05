@@ -422,7 +422,8 @@
 
 /* Hero, stacked: full-width centred headline and subhead, the form underneath. */
 .inc-hero--stack .inc-hero__grid { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
-.inc-hero--stack .inc-hero__copy { align-items: center; text-align: center; max-width: 900px; }
+.inc-hero--stack .inc-hero__copy { align-items: center; text-align: center; max-width: 1120px; }
+.inc-hero--stack .inc-display-1 { max-width: 1120px; }
 .inc-hero--stack .inc-hero__sub { max-width: 680px; }
 .inc-hero--stack .inc-hero__proof { justify-content: center; }
 .inc-hero--stack .inc-hero__form { justify-self: center; width: 100%; max-width: 600px; }
