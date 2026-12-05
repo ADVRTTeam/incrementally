@@ -35,7 +35,7 @@
 
 /* ---------- Type helpers (match tokens.css classes, responsive on top) ---------- */
 .inc-display-1 { font-family: var(--font-display); font-size: 40px; line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
-.inc-hl { display: inline-block; background: var(--signal); color: var(--on-signal); font-size: .78em; line-height: 1.15; letter-spacing: -0.02em; padding: .06em .32em .1em; margin: 0 0 .14em; border-radius: .22em; vertical-align: baseline; }
+.inc-hl { background: var(--signal); color: var(--on-signal); padding: 0 .14em; margin: 0 -0.02em; border-radius: .14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .inc-display-2 { font-family: var(--font-display); font-size: 32px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
 .inc-stat { font-family: var(--font-display); font-size: 48px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .inc-h1 { font-family: var(--font-display); font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }

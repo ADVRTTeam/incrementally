@@ -303,8 +303,8 @@
     var text = String(headline || '');
     if (!highlight || text.indexOf(highlight) === -1) { return text; }
     var i = text.indexOf(highlight);
-    var before = text.slice(0, i).replace(/\s+$/, ''), after = text.slice(i + highlight.length).replace(/^\s+/, '');
-    return [before || null, before ? h('br', { key: 'b1' }) : null, h('mark', { key: 'hl', className: 'inc-hl' }, highlight), after ? h('br', { key: 'b2' }) : null, after || null];
+    var before = text.slice(0, i), after = text.slice(i + highlight.length);
+    return [before || null, h('mark', { key: 'hl', className: 'inc-hl' }, highlight), after || null];
   }
 
   function Hero(props) {
@@ -494,7 +494,7 @@
         layout: 'stack',
         eyebrow: 'For Building Surveyors looking to win more instructions in 2027',
         headline: 'Win more surveys from the leads you’re already paying for, without being tied to your phone',
-        highlight: 'without being tied to your phone',
+        highlight: 'without',
         subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no contract: just a percentage of the work we win.',
         proof: ['40+ surveyors already with the team', 'Every lead called in under 5 minutes', 'All leads handled by real humans based in the UK', 'No retainer, no contract']
       },
