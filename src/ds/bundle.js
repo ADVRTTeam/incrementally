@@ -496,7 +496,7 @@
         headline: 'Win more surveys from the leads you’re already paying for, without being tied to your phone',
         highlight: 'without',
         subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no contract: just a percentage of the work we win.',
-        proof: ['40+ surveyors already with the team', 'Every lead called in under 5 minutes', 'All leads handled by real humans based in the UK', 'No retainer, no contract']
+        proof: ['40+ surveyors already trust us to deliver', 'Every lead called in under 5 minutes', 'All leads handled by real humans based in the UK', 'No retainer, no contract']
       },
       form: {
         questions: [
@@ -530,7 +530,7 @@
         ]
       },
       proof: [
-        { value: '40+', label: 'Surveyors with the team', note: 'Firms across the UK already running their leads through us.' },
+        { value: '40+', label: 'Surveyors already trust us to deliver', note: 'Firms across the UK already running their leads through us.' },
         { value: '5 min', label: 'Or less to the first call', note: 'A trained closer rings every lead inside five minutes, then chases it for at least two weeks.' },
         { value: '£0', label: 'Retainer', note: 'No set-up fee, no monthly fee. A percentage of the work we win.' }
       ],
