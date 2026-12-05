@@ -303,12 +303,12 @@
     var text = String(headline || '');
     if (!highlight || text.indexOf(highlight) === -1) { return text; }
     var i = text.indexOf(highlight);
-    var before = text.slice(0, i), after = text.slice(i + highlight.length);
-    return [before || null, h('mark', { key: 'hl', className: 'inc-hl' }, highlight), after.charAt(0) === ' ' && !before ? h('br', { key: 'br' }) : null, after.replace(/^ /, '')];
+    var before = text.slice(0, i).replace(/\s+$/, ''), after = text.slice(i + highlight.length).replace(/^\s+/, '');
+    return [before || null, before ? h('br', { key: 'b1' }) : null, h('mark', { key: 'hl', className: 'inc-hl' }, highlight), after ? h('br', { key: 'b2' }) : null, after || null];
   }
 
   function Hero(props) {
-    return h('section', { className: cx('inc-hero', props.className), id: props.id },
+    return h('section', { className: cx('inc-hero', props.layout === 'stack' && 'inc-hero--stack', props.className), id: props.id },
       props.glow !== false ? h('div', { className: 'inc-glow', 'aria-hidden': 'true' }, h('span'), h('span')) : null,
       h('div', { className: 'inc-container inc-hero__grid' },
         h('div', { className: 'inc-hero__copy' },
@@ -491,10 +491,11 @@
     },
     landing: {
       hero: {
-        eyebrow: 'For surveyors buying comparison-site leads',
-        headline: 'Building surveyors: stop paying for leads someone else wins.',
-        highlight: 'Building surveyors:',
-        subhead: 'We take every lead you already pay for, get a trained closer on the phone in under 5 minutes, and book the survey straight into your diary. No retainer. You pay a percentage of the work we win.',
+        layout: 'stack',
+        eyebrow: 'For building surveyors buying comparison-site leads',
+        headline: 'Win the surveys you’re already paying for. Only pay when you win.',
+        highlight: 'Only pay when you win.',
+        subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no contract: just a percentage of the work we win.',
         proof: ['40+ surveyors already with the team', 'Every lead called in under 5 minutes', 'No retainer, no contract']
       },
       form: {
@@ -624,7 +625,7 @@
     var L = c.landing;
     return h('div', { className: cx('inc-page', props.sticky !== false && 'inc-page--sticky', props.className) },
       h(TopBar, { note: c.brand.topbarNote, cta: c.brand.topbarCta }),
-      h(Hero, { eyebrow: L.hero.eyebrow, headline: L.hero.headline, highlight: L.hero.highlight, subhead: L.hero.subhead, proof: L.hero.proof, image: L.hero.image },
+      h(Hero, { eyebrow: L.hero.eyebrow, headline: L.hero.headline, highlight: L.hero.highlight, subhead: L.hero.subhead, proof: L.hero.proof, image: L.hero.image, layout: L.hero.layout },
         h(LeadForm, merge(L.form, { id: 'fit', onSubmit: props.onSubmit, scrollOnStep: props.scrollOnStep }))),
       L.logos ? h(Section, { tight: true }, h(LogoStrip, L.logos)) : null,
       h(Section, { tight: true }, h(ProofStrip, { items: L.proof })),

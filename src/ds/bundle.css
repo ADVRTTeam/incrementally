@@ -419,3 +419,16 @@
 .inc-hero__media { display: none; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--line); background: var(--ground-sunken); aspect-ratio: 16 / 9; }
 .inc-hero__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (min-width: 1024px) { .inc-hero__media { display: block; } }
+
+/* Hero, stacked: full-width centred headline and subhead, the form underneath. */
+.inc-hero--stack .inc-hero__grid { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
+.inc-hero--stack .inc-hero__copy { align-items: center; text-align: center; max-width: 900px; }
+.inc-hero--stack .inc-hero__sub { max-width: 680px; }
+.inc-hero--stack .inc-hero__proof { justify-content: center; }
+.inc-hero--stack .inc-hero__form { justify-self: center; width: 100%; max-width: 600px; }
+@media (min-width: 1024px) {
+  .inc-hero--stack .inc-hero__grid { gap: var(--space-10); }
+  .inc-hero--stack .inc-hero__proof { flex-direction: row; align-items: center; justify-content: center; gap: var(--space-2) var(--space-6); }
+  .inc-hero--stack .inc-display-1 { font-size: 68px; }
+  .inc-hero--stack .inc-hero__sub { font-size: 20px; }
+}
