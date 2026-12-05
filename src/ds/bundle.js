@@ -242,10 +242,14 @@
 
     var bar = !done ? h(StepBar, { key: 'sb' + tick, total: total, current: Math.min(step, total), note: props.stepNote, shimmer: tick > 0, className: 'inc-form__step' }) : null;
     var open = modal && modalOpen && !done;
+    var quote = (!done && step === 1 && props.quote && props.quote.text) ? h('p', { className: 'inc-form__quote' },
+      h('span', { className: 'inc-form__quote-mark', 'aria-hidden': 'true' }, '\u201C'), props.quote.text, '\u201D ',
+      h('span', { className: 'inc-form__quote-who' }, props.quote.name + (props.quote.role ? ', ' + props.quote.role : ''))) : null;
     var card = h('div', { className: cx('inc-form', props.bare && 'inc-form--bare', open && 'inc-form--modal', shine && !open && 'inc-form--shine', props.className), id: open ? undefined : props.id, ref: open ? undefined : rootRef, onAnimationEnd: function (e) { if (e && e.animationName === 'inc-form-ring') { setShine(false); } } },
       body,
       bar,
-      !done ? micro : null);
+      !done ? micro : null,
+      quote);
     if (!open) { return card; }
     var current = step <= questions.length ? questions[step - 1].question : (details.title || 'Where should we send it?');
     function close() { setModalOpen(false); }
@@ -490,6 +494,7 @@
           { id: 'volume', question: 'Roughly how many leads do you get a month?', layout: 'stack', options: [{ label: 'Under 20' }, { label: '20 to 50' }, { label: '50 to 150' }, { label: 'More than 150' }] },
           { id: 'pain', question: 'What’s the biggest problem with them right now?', layout: 'stack', options: [{ label: 'We’re slow to call them back' }, { label: 'We call, but they’ve already booked elsewhere' }, { label: 'We can’t handle the volume' }, { label: 'Something else' }] }
         ],
+        quote: { text: '16 instructions since May, and I’ve not done any selling on one of them.', name: 'Mike Perring', role: 'PW Surveyors' },
         details: {
           title: 'Last step. Where can we reach you?',
           hint: 'We’ll be in touch to show you how many more surveys you could be booking from the leads you already pay for.',

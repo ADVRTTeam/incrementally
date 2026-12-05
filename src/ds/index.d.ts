@@ -69,6 +69,8 @@ export interface LeadFormProps {
   modalOpen?: boolean;
   /** One lime ring and light sweep the first time the card enters the viewport. Default true. */
   shine?: boolean;
+  /** One line lifted from a testimonial, shown under the first question only. */
+  quote?: { text: string; name: string; role?: string };
 }
 
 export interface SectionProps { children?: ReactNode; tone?: "ground" | "raised"; tight?: boolean; narrow?: boolean; /** Ambient blurred lime discs behind the section; "soft" is a single, fainter one. */ glow?: boolean | "soft"; id?: string; head?: { eyebrow?: string; headline?: string; sub?: string; center?: boolean; live?: boolean; eyebrowTone?: "muted" | "signal" }; className?: string; }
