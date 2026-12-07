@@ -495,8 +495,8 @@
         eyebrow: 'For Building Surveyors looking to win more instructions in 2027',
         headline: 'Win more surveys from the leads you’re already paying for, without being tied to your phone',
         highlight: 'without',
-        subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no contract: you pay only when we deliver.',
-        proof: ['40+ surveyors already trust us to deliver', 'Every lead called in under 5 minutes', 'All leads handled by real humans based in the UK', 'No retainer, no contract']
+        subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no upfront fees: you pay only when we deliver.',
+        proof: ['40+ surveyors already trust us to deliver', '13–25% of leads turned into instructions (industry average: around 5%)', 'Every lead called in under 5 minutes', 'All leads handled by real humans based in the UK']
       },
       form: {
         questions: [
@@ -516,7 +516,7 @@
           submitLabel: 'See if you qualify',
           consent: 'By continuing you agree to be contacted about your enquiry. No newsletters, no list. See our privacy policy.'
         },
-        micro: ['Takes 30 seconds', 'No retainer', 'No contract'],
+        micro: ['Takes 30 seconds', 'No retainer', 'Pay on results'],
         successTitle: 'Thanks. Taking you to step 2.',
         successBody: 'If nothing happens, check your email: the booking link is there too.'
       },
@@ -532,7 +532,7 @@
       proof: [
         { value: '40+', label: 'Surveyors already trust us to deliver', note: 'Firms across the UK already running their leads through us.' },
         { value: '5 min', label: 'Or less to the first call', note: 'A trained closer rings every lead inside five minutes, then chases it for at least two weeks.' },
-        { value: '£0', label: 'Retainer', note: 'No set-up fee, no monthly fee. A percentage of the work we win.' }
+        { value: '13–25%', label: 'Of leads turned into instructions', note: 'Across the surveyors we work for. The industry average is around 5%.' }
       ],
       how: {
         eyebrow: 'How it works',
@@ -552,15 +552,15 @@
           { icon: 'bolt', title: 'First to call, every time', body: 'Shared leads go to whoever gets there first. We get there in minutes, even when you’re mid-survey.' },
           { icon: 'calendar', title: 'Booked, not just answered', body: 'We don\u2019t hand you a warm lead to chase. A closer quotes it properly (surveyors with the team see up to 22% higher price per job) and confirms the survey in your calendar.' },
           { icon: 'phone', title: 'Off the phone, on the job', body: 'No more pulling over to return a missed call. Your day stays on site. The team does the rest.' },
-          { icon: 'pound', title: 'Pay only for work we win', body: 'No retainer, no minimum term. A percentage of the surveys we book, invoiced after the job.' }
+          { icon: 'pound', title: 'Pay only for work we win', body: 'No retainer, no set-up fee. A percentage of the surveys we book, invoiced after the job.' }
         ],
         image: { src: '/_blob/2c79ccda551eb3493f9accc62a372f55', alt: 'A building surveyor on a residential job site' }
       },
       deal: {
         eyebrow: 'The deal',
-        headline: 'No retainer. No lock-in. A cut of the work we win you.',
+        headline: 'No retainer. No upfront fees. A cut of the work we win you.',
         body: 'We only make money when you do, so we only take on firms where the numbers work. If your lead flow isn’t a fit, we’ll tell you on the first call.',
-        terms: ['No set-up fee or monthly retainer', 'No minimum term. Stop whenever you like', 'A fixed percentage of each survey we book', 'Invoiced after the job, not before'],
+        terms: ['No set-up fee or monthly retainer', 'Straightforward terms, agreed up front', 'A fixed percentage of each survey we book', 'Invoiced after the job, not before'],
         aside: { eyebrow: 'Cost to start today', value: '£0', label: 'Nothing up front. Nothing monthly.', note: 'You pay a percentage of each survey we book, invoiced after the job. The percentage is agreed on the call and written into a one-page agreement.' },
         cta: { label: 'Check if we’re a fit', href: '#fit' }
       },
@@ -575,7 +575,7 @@
         items: [
           { q: 'Our leads are technical. Can a generalist handle them?', a: 'The team only works with RICS residential and party wall surveyors, so the first call is familiar ground. Anything genuinely technical is handed to you in the handover email before a number is given.' },
           { q: 'What does it cost?', a: 'Nothing up front: no set-up fee, no retainer. We take a commission on each job we close for you and get paid on outcome only.' },
-          { q: 'Can I stop at any time?', a: 'Yes. There\u2019s no minimum term and no notice period. Turn the feed off and we stop.' },
+          { q: 'Am I tied into a long contract?', a: 'No. We work on a simple agreement with straightforward terms, and we only get paid when we book you work. If it isn\u2019t delivering, it isn\u2019t costing you.' },
           { q: 'What about leads that come by phone, not email?', a: 'Calls route to the team in the hours your leads come in, and leads without a phone number are chased by email. Every lead is followed up for at least two weeks before we call it lost.' },
           { q: 'What if the prospect asks about pricing we haven\u2019t set?', a: 'We quote from the price list you give us. Anything outside it goes to you before a figure is quoted.' },
           { q: 'Won\u2019t this feel impersonal?', a: 'Each lead gets a real conversation, not a script, and you get a handover email with the customer, the property and the estate agent so the job starts warm.' }

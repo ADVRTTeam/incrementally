@@ -39,3 +39,8 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/ads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
