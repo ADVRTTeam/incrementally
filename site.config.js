@@ -19,7 +19,10 @@ window.INC_CONFIG = {
   /* Founders video for /thanks/: an embed URL (YouTube, Vimeo, Loom) or '' to keep the poster only. */
   videoEmbedUrl: '',
 
-  /* Meta Pixel ID. Events: PageView on every page, Lead on form submit, Schedule when a slot is confirmed
-     (or when Calendly reports calendly.event_scheduled), CompleteRegistration on /thanks/. */
-  metaPixelId: ''
+  /* Meta Pixel / dataset ID. The browser pixel fires PageView on every page, Lead on form submit and
+     Schedule on /thanks/. The same Lead and Schedule events are also sent server-side through the
+     Conversions API relay at /api/meta-event (netlify/functions/meta-event.mts), deduplicated by event_id.
+     The CAPI token lives in the Netlify env var META_CAPI_TOKEN, never here. */
+  metaPixelId: '1688455492830669',
+  metaCapiEndpoint: '/api/meta-event'
 };

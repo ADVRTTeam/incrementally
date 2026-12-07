@@ -21,6 +21,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
   for (const p of ['/', '/book/', '/thanks/', '/missing-page']) {
     const page = await context.newPage();
+    await page.route(/facebook\.(net|com)/, (r) => r.abort()); // third-party pixel is not reachable from the check environment
     const logs = [];
     page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !(p === '/missing-page' && /404/.test(m.text()))) logs.push(`${m.type()}: ${m.text().slice(0, 300)}`); });
     page.on('pageerror', (e) => logs.push(`pageerror: ${e.message.slice(0, 300)}`));
@@ -43,6 +44,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
 /* Funnel walk on a phone. */
 const context = await browser.newContext({ viewport: viewports.phone, deviceScaleFactor: 1 });
 const page = await context.newPage();
+await page.route(/facebook\.(net|com)/, (r) => r.abort());
 const logs = [];
 page.on('pageerror', (e) => logs.push(e.message));
 await page.goto(base + '/', { waitUntil: 'networkidle' });

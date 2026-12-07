@@ -11,7 +11,9 @@
     "check": "node scripts/check.mjs",
     "lighthouse": "node scripts/lighthouse.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
@@ -19,6 +21,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@netlify/functions": "^6.1.2",
     "esbuild": "^0.24.2",
     "lighthouse": "^13.7.0"
   }
