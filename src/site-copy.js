@@ -11,7 +11,10 @@
         ] },
         how: { image: '/img/team-call.webp', imageAlt: 'A member of the team on a call, booking a survey into a surveyor’s calendar' },
         benefits: { image: { src: '/img/site.webp', alt: 'A building surveyor on site, checking brickwork with a tablet' } },
-        testimonials: base.landing.testimonials.map(function (t, i) { return I.merge(t, { avatar: '/img/headshot-' + (i + 1) + '.webp' }); }),
+        testimonials: base.landing.testimonials.map(function (t) {
+          var heads = { '/_blob/30ec25896472913663553e9ddc35d0d1': '/img/headshot-1.webp', '/_blob/0407975bb88dbdb0f027ebe3f2899fb9': '/img/headshot-2.webp', '/_blob/07aa4edf05d38cbbf2d0c86eaddbf303': '/img/headshot-3.webp' };
+          return I.merge(t, { avatar: heads[t.avatar] || undefined });
+        }),
         form: { successTitle: 'Great, you sound like a good fit.', successBody: 'Taking you to the calendar…' }
       },
       thanks: { video: { poster: '/img/video-poster.webp' } }

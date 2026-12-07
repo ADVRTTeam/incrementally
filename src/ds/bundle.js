@@ -566,7 +566,9 @@
       },
       testimonials: [
         { quote: 'Since May I\u2019ve not had to chase a single enquiry. Cam\u2019s team pick up the phone, have the whole conversation and get terms signed. \u2026 16 instructions since May, and I\u2019ve not done any selling on one of them.', avatar: '/_blob/30ec25896472913663553e9ddc35d0d1', name: 'Mike Perring', role: 'PW Surveyors', initials: 'MP' },
-        { quote: 'We have been using Incrementally for a few months now, and we are very impressed with the work Cam and his team have put into converting leads into sales.', avatar: '/_blob/0407975bb88dbdb0f027ebe3f2899fb9', name: 'Martin Dennis', role: 'Kingsley Surveyors', initials: 'MD' },
+        { quote: 'We are very impressed with the work Cam and his team have put into converting leads into sales. We have doubled our sales conversion rate, and the business is growing thanks to Incrementally.', avatar: '/_blob/0407975bb88dbdb0f027ebe3f2899fb9', name: 'Martin Dennis', role: 'Kingsley Surveyors', initials: 'MD' },
+        { quote: 'Followed up all surveying leads quickly and kept me advised of progress. Confirmed jobs were handed over expeditiously and feedback from my clients was good.', name: 'Steven Pollock', role: 'Trustpilot review, August 2026', initials: 'SP' },
+        { quote: 'So straight forward, easy to talk with and so warm and friendly. They have helped my business no end and I feel genuinely excited about the road ahead with them. Highly recommend.', name: 'Anthony Dixon', role: 'Trustpilot review, October 2026', initials: 'AD' },
         { quote: 'Great people to do business with. Would highly recommend them to grow your business.', avatar: '/_blob/07aa4edf05d38cbbf2d0c86eaddbf303', name: 'Graham Eaton', role: 'Property Surveying Services', initials: 'GE' }
       ],
       faq: {
@@ -632,7 +634,7 @@
       h(Section, { id: 'how', head: { eyebrow: L.how.eyebrow, headline: L.how.headline } }, h(HowItWorks, { steps: L.how.steps, image: L.how.image, imageAlt: L.how.imageAlt })),
       h(Section, { tone: 'raised', head: { eyebrow: L.benefits.eyebrow, headline: L.benefits.headline } }, h(Benefits, { items: L.benefits.items, image: props.image || L.benefits.image, mediaRight: true })),
       h(Section, null, h(DealBlock, L.deal)),
-      L.testimonials && L.testimonials.length ? h(Section, { head: { eyebrow: 'What surveyors say', headline: 'From firms already working with the team.' } }, h('div', { className: 'inc-quote-grid' }, L.testimonials.map(function (t, i) { return h(Testimonial, Object.assign({ key: 't' + i }, t)); }))) : null,
+      L.testimonials && L.testimonials.length ? h(Section, { head: { eyebrow: 'What surveyors say', headline: 'From firms already working with the team.', sub: 'As posted on Trustpilot.' } }, h('div', { className: 'inc-quote-grid' }, L.testimonials.map(function (t, i) { return h(Testimonial, Object.assign({ key: 't' + i }, t)); }))) : null,
       h(Section, { head: { eyebrow: L.faq.eyebrow, headline: L.faq.headline, center: true } }, h(FAQ, { items: L.faq.items, layout: 'cards' })),
       h(Section, { tone: 'raised', glow: true }, h(FinalCTA, L.finalCta)),
       h(Footer, c.footer),
