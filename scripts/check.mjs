@@ -23,7 +23,7 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
     const page = await context.newPage();
     await page.route(/facebook\.(net|com)/, (r) => r.abort()); // third-party pixel is not reachable from the check environment
     const logs = [];
-    page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !(p === '/missing-page' && /404/.test(m.text()))) logs.push(`${m.type()}: ${m.text().slice(0, 300)}`); });
+    page.on('console', (m) => { if ((m.type() === 'error' || m.type() === 'warning') && !(p === '/missing-page' && /404/.test(m.text())) && !/facebook\.(net|com)/.test(m.location().url || '')) logs.push(`${m.type()}: ${m.text().slice(0, 300)}`); });
     page.on('pageerror', (e) => logs.push(`pageerror: ${e.message.slice(0, 300)}`));
     await page.goto(base + p, { waitUntil: 'networkidle' });
     await page.waitForTimeout(600);
