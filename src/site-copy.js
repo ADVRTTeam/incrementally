@@ -3,6 +3,7 @@
   function siteCopy(I) {
     var base = I.copy;
     return I.merge(base, {
+      brand: { logo: '/img/logo-wordmark.webp' },
       landing: {
         logos: { logos: [
           { src: '/img/pw-surveyors.webp', alt: 'PW Surveyors' },

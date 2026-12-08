@@ -81,6 +81,10 @@
   function Wordmark(props) {
     var Tag = props.href ? 'a' : 'span';
     var lg = props.size === 'lg';
+    if (props.src) {
+      return h(Tag, { className: cx('inc-wordmark', 'inc-wordmark--img', lg && 'inc-wordmark--lg', props.className), href: props.href, 'aria-label': 'Incrementally' },
+        h('img', { className: 'inc-wordmark__img', src: props.src, alt: 'Incrementally', width: props.width || 1033, height: props.height || 200, decoding: 'async' }));
+    }
     return h(Tag, { className: cx('inc-wordmark', lg && 'inc-wordmark--lg', props.className), href: props.href, 'aria-label': 'Incrementally' },
       props.mark !== false ? h(Mark, { size: lg ? 32 : 24 }) : null,
       h('span', { className: 'inc-wordmark__text' }, 'incrementally'));
@@ -296,7 +300,7 @@
   function TopBar(props) {
     return h('header', { className: cx('inc-topbar', props.className) },
       h('div', { className: 'inc-container inc-topbar__inner' },
-        h(Wordmark, { href: props.logoHref || '#' }),
+        h(Wordmark, { href: props.logoHref || '#', src: props.logo, width: props.logoWidth, height: props.logoHeight }),
         props.note ? h('span', { className: 'inc-topbar__note' }, props.note) : null,
         props.cta ? h(Button, { size: 'sm', variant: props.cta.variant || 'primary', href: props.cta.href, onClick: props.cta.onClick }, props.cta.label) : null));
   }
@@ -304,7 +308,7 @@
   function Footer(props) {
     return h('footer', { className: cx('inc-footer', props.className) },
       h('div', { className: 'inc-container inc-footer__inner' },
-        h('div', { className: 'inc-stack' }, h(Wordmark, null), props.legal ? h('p', { className: 'inc-footer__legal' }, props.legal) : null),
+        h('div', { className: 'inc-stack' }, h(Wordmark, { src: props.logo, width: props.logoWidth, height: props.logoHeight }), props.legal ? h('p', { className: 'inc-footer__legal' }, props.legal) : null),
         props.links ? h('nav', { className: 'inc-footer__links', 'aria-label': 'Footer' }, props.links.map(function (l, i) { return h('a', { key: i, href: l.href }, l.label); })) : null));
   }
 
@@ -502,6 +506,7 @@
   var COPY = {
     brand: {
       legalName: 'Incrementally AI Limited',
+      logo: '',
       topbarNote: 'The outsourced sales team for building surveyors',
       topbarCta: { label: 'Check if we’re a fit', href: '#fit' }
     },
@@ -652,7 +657,7 @@
     var c = merge(COPY, props.copy || {});
     var L = c.landing;
     return h('div', { className: cx('inc-page', props.sticky !== false && 'inc-page--sticky', props.className) },
-      h(TopBar, { note: c.brand.topbarNote, cta: c.brand.topbarCta }),
+      h(TopBar, { note: c.brand.topbarNote, cta: c.brand.topbarCta, logo: c.brand.logo }),
       h(Hero, { eyebrow: L.hero.eyebrow, headline: L.hero.headline, highlight: L.hero.highlight, subhead: L.hero.subhead, proof: L.hero.proof, image: L.hero.image, layout: L.hero.layout },
         h(LeadForm, merge(L.form, { id: 'fit', onSubmit: props.onSubmit, scrollOnStep: props.scrollOnStep }))),
       L.logos ? h(Section, { tight: true }, h(LogoStrip, L.logos)) : null,
@@ -664,7 +669,7 @@
       L.testimonials && L.testimonials.length ? h(Section, { head: { eyebrow: 'What surveyors say', headline: 'From firms already working with the team.', sub: 'As posted on Trustpilot.' } }, h('div', { className: 'inc-quote-grid' }, L.testimonials.map(function (t, i) { return h(Testimonial, Object.assign({ key: 't' + i }, t)); }))) : null,
       h(Section, { head: { eyebrow: L.faq.eyebrow, headline: L.faq.headline, center: true } }, h(FAQ, { items: L.faq.items, layout: 'cards' })),
       h(Section, { tone: 'raised', glow: true }, h(FinalCTA, L.finalCta)),
-      h(Footer, c.footer),
+      h(Footer, Object.assign({ logo: c.brand.logo }, c.footer)),
       props.sticky !== false ? h(StickyCTA, merge(L.sticky, { static: props.stickyStatic })) : null);
   }
 
@@ -672,16 +677,16 @@
     var c = merge(COPY, props.copy || {});
     var B = c.booking;
     return h('div', { className: cx('inc-page', props.className) },
-      h(TopBar, { note: c.brand.topbarNote }),
+      h(TopBar, { note: c.brand.topbarNote, logo: c.brand.logo }),
       h(Section, { glow: 'soft' }, h(BookingPanel, { eyebrow: B.eyebrow, headline: B.headline, subhead: B.subhead, meta: B.meta, reassurance: B.reassurance, embedUrl: props.embedUrl, placeholder: B.placeholder }, props.children)),
-      h(Footer, c.footer));
+      h(Footer, Object.assign({ logo: c.brand.logo }, c.footer)));
   }
 
   function ThankYouPage(props) {
     var c = merge(COPY, props.copy || {});
     var T = c.thanks;
     return h('div', { className: cx('inc-page', props.className) },
-      h(TopBar, { note: c.brand.topbarNote }),
+      h(TopBar, { note: c.brand.topbarNote, logo: c.brand.logo }),
       h(Section, { glow: 'soft' }, h('div', { className: 'inc-two-col' },
         h('div', { className: 'inc-stack' },
           h('div', { className: 'inc-page-head' },
@@ -691,7 +696,7 @@
           h('div', { style: { marginTop: '32px' } }, h(NextSteps, { steps: T.next }))),
         h(VideoBlock, merge(T.video, { poster: props.poster, embedUrl: props.videoUrl, src: props.videoSrc })))),
       h(Section, { tone: 'raised', head: { eyebrow: T.results.eyebrow, headline: T.results.headline, sub: T.results.sub } }, h(ResultsSlides, { slides: T.results.slides, sample: props.sample !== false })),
-      h(Footer, c.footer));
+      h(Footer, Object.assign({ logo: c.brand.logo }, c.footer)));
   }
 
   window.Incrementally = {
