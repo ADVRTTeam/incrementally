@@ -83,7 +83,7 @@
     var lg = props.size === 'lg';
     if (props.src) {
       return h(Tag, { className: cx('inc-wordmark', 'inc-wordmark--img', lg && 'inc-wordmark--lg', props.className), href: props.href, 'aria-label': 'Incrementally' },
-        h('img', { className: 'inc-wordmark__img', src: props.src, alt: 'Incrementally', width: props.width || 1033, height: props.height || 200, decoding: 'async' }));
+        h('img', { className: 'inc-wordmark__img', src: props.src, alt: 'Incrementally', width: props.width || 1037, height: props.height || 200, decoding: 'async' }));
     }
     return h(Tag, { className: cx('inc-wordmark', lg && 'inc-wordmark--lg', props.className), href: props.href, 'aria-label': 'Incrementally' },
       props.mark !== false ? h(Mark, { size: lg ? 32 : 24 }) : null,
