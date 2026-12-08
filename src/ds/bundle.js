@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Incrementally","components":[{"name":"Button"},{"name":"Wordmark"},{"name":"Mark"},{"name":"Icon"},{"name":"Eyebrow"},{"name":"Pill"},{"name":"Stat"},{"name":"TextField"},{"name":"OptionTile"},{"name":"StepBar"},{"name":"LeadForm"},{"name":"TopBar"},{"name":"Hero"},{"name":"ProofStrip"},{"name":"LogoStrip"},{"name":"HowItWorks"},{"name":"Benefits"},{"name":"DealBlock"},{"name":"Testimonial"},{"name":"FAQ"},{"name":"FinalCTA"},{"name":"StickyCTA"},{"name":"Footer"},{"name":"BookingPanel"},{"name":"VideoBlock"},{"name":"ResultsSlides"},{"name":"NextSteps"},{"name":"Section"},{"name":"LandingPage"},{"name":"BookingPage"},{"name":"ThankYouPage"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Incrementally","components":[{"name":"Button"},{"name":"Wordmark"},{"name":"Mark"},{"name":"Icon"},{"name":"Eyebrow"},{"name":"Pill"},{"name":"Stat"},{"name":"TextField"},{"name":"OptionTile"},{"name":"StepBar"},{"name":"LeadForm"},{"name":"TopBar"},{"name":"Hero"},{"name":"ProofStrip"},{"name":"LogoStrip"},{"name":"HowItWorks"},{"name":"Benefits"},{"name":"DealBlock"},{"name":"Testimonial"},{"name":"FAQ"},{"name":"FinalCTA"},{"name":"StickyCTA"},{"name":"Footer"},{"name":"BookingPanel"},{"name":"VideoBlock"},{"name":"ResultsSlides"},{"name":"Dashboards"},{"name":"NextSteps"},{"name":"Section"},{"name":"LandingPage"},{"name":"BookingPage"},{"name":"ThankYouPage"}]} */
 (function () {
   var React = window.React;
   if (!React) { return; }
@@ -265,6 +265,22 @@
   }
 
   /* ---------- Layout ---------- */
+  function Dashboards(props) {
+    var items = props.items || [];
+    return h('div', { className: cx('inc-dash-grid', props.className) }, items.map(function (d, i) {
+      return h('figure', { key: i, className: 'inc-dash' },
+        h('figcaption', { className: 'inc-dash__head' },
+          h('div', { className: 'inc-dash__firm' }, d.firm),
+          h('div', { className: 'inc-dash__meta' },
+            d.period ? h('span', null, d.period) : null,
+            d.signed ? h('span', { className: 'inc-dash__signed' }, d.signed + ' signed') : null)),
+        h('div', { className: 'inc-dash__frame' },
+          h('div', { className: 'inc-dash__scroll' },
+            d.src ? h('img', { src: d.src, alt: d.alt || '', width: d.width || 1600, height: d.height || 500, loading: 'lazy', decoding: 'async' }) : null)),
+        h('div', { className: 'inc-dash__hint', 'aria-hidden': 'true' }, 'Swipe to see the full dashboard \u2192'));
+    }));
+  }
+
   function Section(props) {
     var head = props.head;
     return h('section', { className: cx('inc-section', props.tone === 'raised' && 'inc-section--raised', props.tight && 'inc-section--tight', props.glow && 'inc-section--glow', props.className), id: props.id },
@@ -564,6 +580,16 @@
         aside: { eyebrow: 'Cost to start today', value: '£0', label: 'Nothing up front. Nothing monthly.', note: 'You pay a percentage of each survey we book, invoiced after the job. The percentage is agreed on the call and written into a one-page agreement.' },
         cta: { label: 'Check if we’re a fit', href: '#fit' }
       },
+      dashboards: {
+        eyebrow: 'Real numbers',
+        headline: 'Three firms. One month each. \u00a325.9k of signed work.',
+        sub: 'Screenshots from our reporting dashboard. Each one covers a single 30-day window, and \u201cvalue signed\u201d is the work booked into that firm\u2019s diary.',
+        items: [
+          { key: 'kingsley', firm: 'Kingsley Surveyors', period: '1\u201330 Sep 2026', signed: '\u00a38.6k', alt: 'Reporting dashboard for Kingsley Surveyors, 1 to 30 September 2026: 75 deals created, \u00a38.6k value signed from 10 deals won, \u00a3856 average deal size, one minute average response time.' },
+          { key: 'pw', firm: 'PW Surveyors', period: '1\u201331 Oct 2026', signed: '\u00a37.0k', alt: 'Reporting dashboard for PW Surveyors, 1 to 31 October 2026: 26 deals created, \u00a37.0k value signed from 5 deals won, \u00a31.4k average deal size, eleven minutes average response time.' },
+          { key: 'allan-henderson', firm: 'Allan Henderson Building Surveyor Limited', period: '1\u201330 Nov 2026', signed: '\u00a310.3k', alt: 'Reporting dashboard for Allan Henderson Building Surveyor Limited, 1 to 30 November 2026: 136 deals created, \u00a310.3k value signed from 13 deals won, \u00a3792 average deal size, one minute average response time.' }
+        ]
+      },
       testimonials: [
         { quote: 'Since May I\u2019ve not had to chase a single enquiry. Cam\u2019s team pick up the phone, have the whole conversation and get terms signed. \u2026 16 instructions since May, and I\u2019ve not done any selling on one of them.', avatar: '/_blob/30ec25896472913663553e9ddc35d0d1', name: 'Mike Perring', role: 'PW Surveyors', initials: 'MP' },
         { quote: 'We are very impressed with the work Cam and his team have put into converting leads into sales. We have doubled our sales conversion rate, and the business is growing thanks to Incrementally.', avatar: '/_blob/0407975bb88dbdb0f027ebe3f2899fb9', name: 'Martin Dennis', role: 'Kingsley Surveyors', initials: 'MD' },
@@ -633,6 +659,7 @@
       h(Section, { tight: true }, h(ProofStrip, { items: L.proof })),
       h(Section, { id: 'how', head: { eyebrow: L.how.eyebrow, headline: L.how.headline } }, h(HowItWorks, { steps: L.how.steps, image: L.how.image, imageAlt: L.how.imageAlt })),
       h(Section, { tone: 'raised', head: { eyebrow: L.benefits.eyebrow, headline: L.benefits.headline } }, h(Benefits, { items: L.benefits.items, image: props.image || L.benefits.image, mediaRight: true })),
+      L.dashboards && L.dashboards.items && L.dashboards.items.length ? h(Section, { id: 'results', head: { eyebrow: L.dashboards.eyebrow, headline: L.dashboards.headline, sub: L.dashboards.sub } }, h(Dashboards, { items: L.dashboards.items })) : null,
       h(Section, null, h(DealBlock, L.deal)),
       L.testimonials && L.testimonials.length ? h(Section, { head: { eyebrow: 'What surveyors say', headline: 'From firms already working with the team.', sub: 'As posted on Trustpilot.' } }, h('div', { className: 'inc-quote-grid' }, L.testimonials.map(function (t, i) { return h(Testimonial, Object.assign({ key: 't' + i }, t)); }))) : null,
       h(Section, { head: { eyebrow: L.faq.eyebrow, headline: L.faq.headline, center: true } }, h(FAQ, { items: L.faq.items, layout: 'cards' })),
@@ -671,7 +698,7 @@
     Button: Button, Wordmark: Wordmark, Mark: Mark, Icon: Icon, Eyebrow: Eyebrow, Pill: Pill, Stat: Stat,
     TextField: TextField, OptionTile: OptionTile, StepBar: StepBar, LeadForm: LeadForm,
     TopBar: TopBar, Hero: Hero, ProofStrip: ProofStrip, LogoStrip: LogoStrip, HowItWorks: HowItWorks, Benefits: Benefits, DealBlock: DealBlock, Testimonial: Testimonial, FAQ: FAQ, FinalCTA: FinalCTA, StickyCTA: StickyCTA, Footer: Footer,
-    BookingPanel: BookingPanel, VideoBlock: VideoBlock, ResultsSlides: ResultsSlides, NextSteps: NextSteps, Section: Section,
+    BookingPanel: BookingPanel, VideoBlock: VideoBlock, ResultsSlides: ResultsSlides, NextSteps: NextSteps, Dashboards: Dashboards, Section: Section,
     LandingPage: LandingPage, BookingPage: BookingPage, ThankYouPage: ThankYouPage,
     copy: COPY, merge: merge, icons: Object.keys(ICONS)
   };
