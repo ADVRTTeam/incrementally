@@ -24,7 +24,12 @@
   /* Campaign attribution. First touch wins and is kept for the session, so a lead submitted after a few
      page moves still carries the parameters the ad arrived with. */
   var ATTR_KEY = 'inc.attr';
-  var TAG_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'ttclid', 'msclkid'];
+  var TAG_KEYS = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+    'fbclid', 'gclid', 'ttclid', 'msclkid',
+    /* Meta fills these from its own dynamic parameters, so a renamed campaign still reconciles by id. */
+    'fb_source', 'fb_placement', 'fb_campaign_id', 'fb_adset_id', 'fb_ad_id'
+  ];
   function attribution() {
     var stored = {};
     try { stored = JSON.parse(window.sessionStorage.getItem(ATTR_KEY) || '{}') || {}; } catch (e) { /* private mode */ }
@@ -66,7 +71,7 @@
     if (cfg.netlifyForms !== false) {
       var flat = { name: body.name, email: body.email, phone: body.phone, page: body.page, submittedAt: body.submitted_at };
       Object.keys(payload.answers || {}).forEach(function (k) { flat[k] = payload.answers[k]; });
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { flat[k] = body[k]; });
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fb_source', 'fb_placement', 'fb_campaign_id', 'fb_adset_id', 'fb_ad_id'].forEach(function (k) { flat[k] = body[k]; });
       tasks.push(postNetlifyForm(flat).catch(function () { /* keep going */ }));
     }
     var json = JSON.stringify(body);
