@@ -5,10 +5,30 @@
     return I.merge(base, {
       brand: { logo: '/img/logo-wordmark.webp' },
       landing: {
+        /* w/h are the rendered size in CSS px. Heights are optically matched rather than equal: */
+        /* each logo is scaled to the same visual area, so a square mark and a long wordmark */
+        /* carry the same weight. Regenerate with: python3 -I scripts/make-logos.py. */
         logos: { logos: [
-          { src: '/img/pw-surveyors.webp', alt: 'PW Surveyors' },
-          { src: '/img/kingsley-surveyors.webp', alt: 'Kingsley Surveyors' },
-          { src: '/img/farrow-and-gould.webp', alt: 'Farrow & Gould' }
+          { src: '/img/logos/aga.webp', alt: 'AGA', w: 54, h: 40 },
+          { src: '/img/logos/als-consulting.webp', alt: 'ALS Consulting', w: 40, h: 40 },
+          { src: '/img/logos/a-rics-surveyor.webp', alt: 'A RICS Surveyor', w: 135, h: 23 },
+          { src: '/img/logos/avamont-surveying.webp', alt: 'Avamont Surveying', w: 88, h: 35 },
+          { src: '/img/logos/brian-gale-surveyors.webp', alt: 'Brian Gale Surveyors', w: 90, h: 34 },
+          { src: '/img/logos/brooklyn-surveyors.webp', alt: 'Brooklyn Surveyors', w: 135, h: 23 },
+          { src: '/img/logos/conrad-john.webp', alt: 'ConradJohn', w: 127, h: 25 },
+          { src: '/img/logos/efficient-surveyors.webp', alt: 'Efficient Surveyors', w: 115, h: 28 },
+          { src: '/img/logos/farrow-and-gould.webp', alt: 'Farrow & Gould Chartered Surveyors', w: 81, h: 39 },
+          { src: '/img/logos/ja-surveyors.webp', alt: 'J.A Surveyors', w: 66, h: 40 },
+          { src: '/img/logos/kingsley-surveyors.webp', alt: 'Kingsley Surveyors', w: 85, h: 37 },
+          { src: '/img/logos/kjb-surveying.webp', alt: 'KJB Surveying', w: 76, h: 40 },
+          { src: '/img/logos/lupa.webp', alt: 'LUPA', w: 112, h: 27 },
+          { src: '/img/logos/mercian-surveying.webp', alt: 'Mercian Surveying', w: 98, h: 32 },
+          { src: '/img/logos/nightingale-surveyors.webp', alt: 'Nightingale Surveyors', w: 104, h: 30 },
+          { src: '/img/logos/pw-surveyors.webp', alt: 'PW Surveyors', w: 203, h: 18 },
+          { src: '/img/logos/rfc-surveying.webp', alt: 'RFC Surveying', w: 81, h: 38 },
+          { src: '/img/logos/surveywolf.webp', alt: 'Surveywolf', w: 134, h: 24 },
+          { src: '/img/logos/sutherland-surveyors.webp', alt: 'Sutherland Surveyors', w: 155, h: 21 },
+          { src: '/img/logos/weyside-chartered-surveyors.webp', alt: 'Weyside Chartered Surveyors', w: 63, h: 40 }
         ] },
         how: { image: '/img/team-call.webp', imageAlt: 'A member of the team on a call, booking a survey into a surveyor’s calendar' },
         benefits: { image: { src: '/img/site.webp', alt: 'A building surveyor on site, checking brickwork with a tablet' } },

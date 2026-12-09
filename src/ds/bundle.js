@@ -356,7 +356,9 @@
       logos.length ? h('div', { className: 'inc-logos__marquee' },
         h('ul', { className: 'inc-logos__track', style: { animationDuration: (props.seconds || Math.round(half.length * 3.2)) + 's' } }, all.map(function (l, i) {
           var dup = i >= half.length;
-          return h('li', { key: i, 'aria-hidden': dup ? 'true' : undefined }, h('img', { src: l.src, alt: dup ? '' : l.alt, loading: 'lazy' }));
+          return h('li', { key: i, 'aria-hidden': dup ? 'true' : undefined }, h('img', { src: l.src, alt: dup ? '' : l.alt,
+            loading: dup ? 'lazy' : 'eager', decoding: 'async', fetchPriority: 'low',
+            width: l.w, height: l.h, style: l.h ? { '--lh': l.h } : undefined }));
         }))) : null,
       props.note ? h('p', { className: 'inc-logos__note' }, props.note) : null);
   }
