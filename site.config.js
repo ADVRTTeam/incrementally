@@ -4,13 +4,29 @@ window.INC_CONFIG = {
   /* Canonical origin of the live site, no trailing slash. */
   siteUrl: 'https://incrementally.io',
 
-  /* Lead delivery. Every submitted form is POSTed as JSON to this URL (Zapier, Make, n8n, HubSpot, your own endpoint).
-     Shape: { answers: { pays, volume, pain }, details: { name, email, phone }, page, submittedAt }. Leave '' to skip. */
+  /* Lead delivery. Every submitted form is POSTed as flat JSON: name, email, phone, the three answers,
+     utm_source/medium/campaign/content/term, fbclid/gclid, fbp/fbc, landing_page, referrer, page, submitted_at.
+
+     leadEndpoint relays through a Netlify function (netlify/functions/lead.mts) to whatever is in the
+     LEAD_WEBHOOK_URL env var. The destination stays out of the page source and a browser blocker cannot
+     drop the request. Set '' to turn the relay off.
+
+     leadWebhook posts the same body straight from the browser to a URL you put here. It is public in the
+     page source and a blocker can stop it, so prefer the relay. Both can run at once. */
+  leadEndpoint: '/api/lead',
   leadWebhook: '',
 
   /* Also store every lead as a Netlify Forms submission named "lead" (see public/__forms.html).
      Turn on "Form detection" in the Netlify project for this to work. */
   netlifyForms: true,
+
+  /* Where the lead form hands off after a successful submit.
+
+     TEMPORARY: set to the Google Appointment Schedule, so the submit leaves the site for that page.
+     Set it back to '' to restore the built-in two-step flow (/book/ then /thanks/), which is still in
+     the codebase and still builds. While an external URL is set, visitors never reach /thanks/, so the
+     Meta Schedule event does not fire and bookings are not attributed in Ads Manager. */
+  bookingUrl: 'https://calendar.app.google/JmDZHHLsCtYZCgp2A',
 
   /* Booking tool embed for /book/ (Calendly, Cal.com, HubSpot Meetings, TidyCal...).
      Until set, the page shows a sample calendar whose Confirm button leads to /thanks/. */

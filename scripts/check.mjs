@@ -58,17 +58,32 @@ await page.locator('.inc-form-modal').getByLabel('Email').fill('test@example.co.
 await page.locator('.inc-form-modal').getByLabel('Mobile number').fill('07700900000');
 const lastStep = await page.locator('.inc-form-modal .inc-stepbar__meta').innerText();
 await page.screenshot({ path: path.join(out, 'funnel-2-details.png') });
-await page.locator('.inc-form-modal').getByRole('button', { name: /See if you qualify/ }).click();
-await page.waitForURL(/\/book\/?$/, { timeout: 8000 });
-await page.waitForLoadState('networkidle');
-await page.getByRole('radio', { name: /^Wed/ }).click();
-await page.getByRole('radio', { name: '10:00' }).click();
-await page.screenshot({ path: path.join(out, 'funnel-3-booking.png'), fullPage: true });
-await page.getByRole('link', { name: /^Confirm/ }).click();
-await page.waitForURL(/\/thanks\//, { timeout: 8000 });
-await page.waitForLoadState('networkidle');
-await page.screenshot({ path: path.join(out, 'funnel-4-thanks.png'), fullPage: true });
-console.log(`funnel   form -> /book/ -> /thanks/ ok  (final step label: "${lastStep.trim().replace(/\s+/g, ' ')}")`);
+// the submit hands off to an external booking page for now; catch that navigation rather than following it
+const bookingUrl = (fs.readFileSync(path.join(root, 'site.config.js'), 'utf8').match(/bookingUrl:\s*'([^']*)'/) || [, ''])[1];
+let handedOffTo = '';
+if (bookingUrl) {
+  await page.route((u) => u.href.startsWith(bookingUrl), async (route) => {
+    handedOffTo = route.request().url();
+    await route.fulfill({ status: 200, contentType: 'text/html', body: '<title>stand-in for the booking page</title>' });
+  });
+}
+await page.locator('.inc-form-modal').getByRole('button', { name: /Proceed to next step/ }).click();
+if (bookingUrl) {
+  await page.waitForURL((u) => u.href.startsWith(bookingUrl), { timeout: 8000 });
+  if (!handedOffTo) problems.push('funnel: the submit never requested the booking URL');
+  console.log(`funnel   form -> ${bookingUrl} ok  (step label: "${lastStep.trim().replace(/\s+/g, ' ')}")`);
+} else {
+  await page.waitForURL(/\/book\/?$/, { timeout: 8000 });
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('radio', { name: /^Wed/ }).click();
+  await page.getByRole('radio', { name: '10:00' }).click();
+  await page.screenshot({ path: path.join(out, 'funnel-3-booking.png'), fullPage: true });
+  await page.getByRole('link', { name: /^Confirm/ }).click();
+  await page.waitForURL(/\/thanks\//, { timeout: 8000 });
+  await page.waitForLoadState('networkidle');
+  await page.screenshot({ path: path.join(out, 'funnel-4-thanks.png'), fullPage: true });
+  console.log(`funnel   form -> /book/ -> /thanks/ ok  (step label: "${lastStep.trim().replace(/\s+/g, ' ')}")`);
+}
 if (logs.length) problems.push(`funnel: ${logs.join(' | ')}`);
 await context.close();
 await browser.close();

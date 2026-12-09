@@ -127,7 +127,7 @@
   function StepBar(props) {
     var total = props.total || 3; var current = props.current || 1; var segs = [];
     for (var i = 1; i <= total; i++) { segs.push(h('span', { key: i, className: cx('inc-stepbar__seg', i < current && 'inc-stepbar__seg--done', i === current && 'inc-stepbar__seg--current') })); }
-    var text = current >= total ? (props.lastLabel || 'Last step') : (props.label || 'Step') + ' ' + current + ' of ' + total;
+    var text = current >= total ? (props.lastLabel || 'Nearly there') : (props.label || 'Step') + ' ' + current + ' of ' + total;
     return h('div', { className: cx('inc-stepbar', props.shimmer && 'inc-stepbar--shimmer', props.className), role: 'progressbar', 'aria-valuemin': 1, 'aria-valuemax': total, 'aria-valuenow': current, 'aria-label': text },
       h('div', { className: 'inc-stepbar__meta' }, h('span', null, text), props.note ? h('span', null, props.note) : null),
       h('div', { className: 'inc-stepbar__track' }, segs));
@@ -527,19 +527,19 @@
         ],
         quote: { text: '16 instructions since May, and I’ve not done any selling on one of them.', name: 'Mike Perring', role: 'PW Surveyors' },
         details: {
-          title: 'Last step. Where can we reach you?',
+          title: 'Nearly there. Where can we reach you?',
           hint: 'We’ll be in touch to show you how many more surveys you could be booking from the leads you already pay for.',
           fields: [
             { name: 'name', label: 'Your name', autoComplete: 'name', placeholder: 'Jane Smith' },
             { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', inputMode: 'email', placeholder: 'jane@yourfirm.co.uk' },
             { name: 'phone', label: 'Mobile number', type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '07700 900000' }
           ],
-          submitLabel: 'See if you qualify',
+          submitLabel: 'Proceed to next step',
           consent: 'By continuing you agree to be contacted about your enquiry. No newsletters, no list. See our privacy policy.'
         },
         micro: ['Takes 30 seconds', 'No retainer', 'Pay on results'],
-        successTitle: 'Thanks. Taking you to step 2.',
-        successBody: 'If nothing happens, check your email: the booking link is there too.'
+        successTitle: 'Thanks. Taking you to the calendar.',
+        successBody: 'Pick a time that suits you on the next page.'
       },
       logos: {
         label: 'Trusted by',

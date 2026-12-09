@@ -21,6 +21,40 @@
     var payload = { event_name: event, event_id: id, event_source_url: window.location.href, user_data: { email: u.email || '', phone: u.phone || '', name: u.name || '', fbp: cookie('_fbp'), fbc: cookie('_fbc') } };
     return fetch(cfg.metaCapiEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true }).catch(function () { /* never block the funnel */ });
   }
+  /* Campaign attribution. First touch wins and is kept for the session, so a lead submitted after a few
+     page moves still carries the parameters the ad arrived with. */
+  var ATTR_KEY = 'inc.attr';
+  var TAG_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'ttclid', 'msclkid'];
+  function attribution() {
+    var stored = {};
+    try { stored = JSON.parse(window.sessionStorage.getItem(ATTR_KEY) || '{}') || {}; } catch (e) { /* private mode */ }
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return stored; }
+    var changed = false;
+    TAG_KEYS.forEach(function (k) {
+      var v = params.get(k);
+      if (v && !stored[k]) { stored[k] = v; changed = true; }
+    });
+    if (!stored.landing_page) { stored.landing_page = window.location.href; changed = true; }
+    if (!stored.referrer && document.referrer) { stored.referrer = document.referrer; changed = true; }
+    if (changed) { try { window.sessionStorage.setItem(ATTR_KEY, JSON.stringify(stored)); } catch (e) { /* private mode */ } }
+    return stored;
+  }
+
+  /* One flat object, because that is what automation tools map cleanly onto fields. */
+  function leadBody(payload) {
+    var a = payload.answers || {}, d = payload.details || {}, at = payload.attribution || {};
+    var body = {
+      name: d.name || '', email: d.email || '', phone: d.phone || '',
+      pays: a.pays || '', volume: a.volume || '', pain: a.pain || '',
+      page: payload.page || '', submitted_at: payload.submittedAt || '',
+      landing_page: at.landing_page || '', referrer: at.referrer || '',
+      fbp: cookie('_fbp'), fbc: cookie('_fbc')
+    };
+    TAG_KEYS.forEach(function (k) { body[k] = at[k] || ''; });
+    return body;
+  }
+
   function postNetlifyForm(fields) {
     var body = new URLSearchParams();
     body.set('form-name', 'lead');
@@ -28,25 +62,33 @@
     return fetch('/__forms.html', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() });
   }
   function sendLead(payload) {
-    var tasks = [];
+    var tasks = [], body = leadBody(payload);
     if (cfg.netlifyForms !== false) {
-      var flat = { name: payload.details.name, email: payload.details.email, phone: payload.details.phone, page: payload.page, submittedAt: payload.submittedAt };
+      var flat = { name: body.name, email: body.email, phone: body.phone, page: body.page, submittedAt: body.submitted_at };
       Object.keys(payload.answers || {}).forEach(function (k) { flat[k] = payload.answers[k]; });
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { flat[k] = body[k]; });
       tasks.push(postNetlifyForm(flat).catch(function () { /* keep going */ }));
     }
+    var json = JSON.stringify(body);
+    if (cfg.leadEndpoint) {
+      tasks.push(fetch(cfg.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, keepalive: true }).catch(function () { /* keep going */ }));
+    }
     if (cfg.leadWebhook) {
-      tasks.push(fetch(cfg.leadWebhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true }).catch(function () { /* keep going */ }));
+      tasks.push(fetch(cfg.leadWebhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: json, keepalive: true }).catch(function () { /* keep going */ }));
     }
     return Promise.all(tasks);
   }
 
+  attribution(); /* record first touch on whichever page the visitor arrives at */
+
   var opts = { start: app.getAttribute('data-start') || undefined };
   if (page === 'landing') {
     opts.onSubmit = function (data) {
-      var payload = { answers: data.answers || {}, details: data.details || {}, page: window.location.href, submittedAt: new Date().toISOString() };
+      var payload = { answers: data.answers || {}, details: data.details || {}, attribution: attribution(), page: window.location.href, submittedAt: new Date().toISOString() };
       try { window.sessionStorage.setItem('inc.lead', JSON.stringify(payload)); } catch (e) { /* private mode */ }
       var lead = track('Lead', { email: payload.details.email, phone: payload.details.phone, name: payload.details.name });
-      return Promise.all([sendLead(payload), lead]).then(function () { window.location.assign('/book/'); });
+      var next = cfg.bookingUrl || '/book/'; /* '' restores the built-in /book/ then /thanks/ flow */
+      return Promise.all([sendLead(payload), lead]).then(function () { window.location.assign(next); });
     };
   }
   if (page === 'booking') {
