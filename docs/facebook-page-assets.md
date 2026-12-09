@@ -3,15 +3,16 @@
 Files are in `public/brand/` and also served from the site.
 
 The profile pictures are built from the supplied brand icon (navy #1e3a4c, cream #fff8f0,
-orange #e0663a). The covers and share image still come from the design system
-(Geist, `--ground` #0a0b0d, `--signal` #ccff3f) and carry the previous drawn mark.
+orange #e0663a). Cover B carries the supplied white wordmark. Cover A and the share image
+still come from the design system (Geist, `--ground` #0a0b0d, `--signal` #ccff3f) and carry
+the previous drawn mark.
 
 | File | Size | Use |
 |---|---|---|
 | `profile-1080.png` | 1080 × 1080 | Profile picture. The supplied icon, corners filled with the brand navy. Recommended. |
 | `profile-zoom-1080.png` | 1080 × 1080 | Profile picture, alternate. Same artwork, mark enlarged to 68% of the frame so it carries further at the 40–60px size Facebook shows in feed. |
-| `cover-a-1640x856.png` | 1640 × 856 | Cover banner. "We call, quote and book the leads you already pay for." |
-| `cover-b-1640x856.png` | 1640 × 856 | Cover banner, alternate. "More surveys from the leads you already pay for." |
+| `cover-a-1640x856.png` | 1640 × 856 | Cover banner, alternate. "We call, quote and book the leads you already pay for." Still the old drawn mark. |
+| `cover-b-1640x856.png` | 1640 × 856 | Cover banner. "More surveys from the leads you already pay for." Supplied white wordmark, 290 × 56. In use. |
 | `share-1200x630.png` | 1200 × 630 | Link preview / first pinned post image. |
 
 ## Profile picture
@@ -41,7 +42,14 @@ desktop, never covers anything.
 2. Same screen → Cover photo → upload a cover. Choose "Reposition" and leave it centred.
 3. Pin a first post using `share-1200x630.png` and a link to start.incrementally.io.
 
-Regenerate the covers and share image after a design system change:
+Regenerate cover B on its own:
+
+```bash
+node /tmp/claude-0/s/560204303609/scratchpad/adrender/scripts/cover-b.cjs
+```
+
+Regenerate every cover and the share image after a design system change. Note this rebuilds
+cover A and the share image from the design system, so they keep the old drawn mark:
 
 ```bash
 node /tmp/claude-0/s/560204303609/scratchpad/adrender/scripts/brand.cjs
