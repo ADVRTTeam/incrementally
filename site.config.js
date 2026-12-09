@@ -29,8 +29,12 @@ window.INC_CONFIG = {
   bookingUrl: 'https://calendar.app.google/JmDZHHLsCtYZCgp2A',
 
   /* Booking tool embed for /book/ (Calendly, Cal.com, HubSpot Meetings, TidyCal...).
-     Until set, the page shows a sample calendar whose Confirm button leads to /thanks/. */
-  calendarEmbedUrl: '',
+     Set to '' to show the sample calendar instead, whose Confirm button leads to /thanks/.
+
+     NOTE: this is Google Calendar's read-only embed of cameron@incrementally.io, not an
+     appointment schedule, so visitors can look at the calendar but cannot book from it.
+     /book/ is not linked from the form while bookingUrl above is set, and is noindex. */
+  calendarEmbedUrl: 'https://calendar.google.com/calendar/embed?src=cameron%40incrementally.io&ctz=Europe%2FLondon',
 
   /* Founders video for /thanks/: an embed URL (YouTube, Vimeo, Loom) or '' to keep the poster only. */
   videoEmbedUrl: '',
