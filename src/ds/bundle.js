@@ -533,7 +533,7 @@
           hint: 'We’ll be in touch to show you how many more surveys you could be booking from the leads you already pay for.',
           fields: [
             { name: 'name', label: 'Your name', autoComplete: 'name', placeholder: 'Jane Smith' },
-            { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', inputMode: 'email', placeholder: 'jane@yourfirm.co.uk' },
+            { name: 'email', label: 'Work email address', type: 'email', autoComplete: 'email', inputMode: 'email', placeholder: 'jane@yourfirm.co.uk' },
             { name: 'phone', label: 'Mobile number', type: 'tel', autoComplete: 'tel', inputMode: 'tel', placeholder: '07700 900000' }
           ],
           submitLabel: 'Proceed to next step',
