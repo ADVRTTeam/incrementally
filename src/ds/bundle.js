@@ -308,7 +308,14 @@
   function Footer(props) {
     return h('footer', { className: cx('inc-footer', props.className) },
       h('div', { className: 'inc-container inc-footer__inner' },
-        h('div', { className: 'inc-stack' }, h(Wordmark, { src: props.logo, width: props.logoWidth, height: props.logoHeight }), props.legal ? h('p', { className: 'inc-footer__legal' }, props.legal) : null),
+        h('div', { className: 'inc-stack' },
+          h(Wordmark, { src: props.logo, width: props.logoWidth, height: props.logoHeight }),
+          props.legal ? h('p', { className: 'inc-footer__legal' }, props.legal) : null,
+          props.credit ? h('p', { className: 'inc-footer__credit' },
+            props.credit.prefix || 'Powered by ',
+            props.credit.href
+              ? h('a', { href: props.credit.href, target: '_blank', rel: 'noopener noreferrer' }, props.credit.label)
+              : props.credit.label) : null),
         props.links ? h('nav', { className: 'inc-footer__links', 'aria-label': 'Footer' }, props.links.map(function (l, i) { return h('a', { key: i, href: l.href }, l.label); })) : null));
   }
 
@@ -650,6 +657,7 @@
     },
     footer: {
       links: [{ label: 'Privacy', href: '#' }, { label: 'Terms', href: '#' }, { label: 'Contact', href: '#' }],
+      credit: { prefix: 'Powered by ', label: 'ADVRT', href: 'https://advrt.co.uk/' },
       legal: '© Incrementally AI Limited, The Stables, Ambarrow Farm Courtyard, Sandhurst, Berkshire GU47 8JE. Figures quoted are across firms working with the team and vary by lead source and region.'
     }
   };
