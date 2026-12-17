@@ -12,23 +12,31 @@ const OUT = outDir || '/tmp/claude-0/s/560204303609/scratchpad/adrender/project'
 
 const ADS = [
   { slug: 'Ad-9-No-Fee', name: 'No job won, no fee',
-    lines: ['No job', 'won,', 'no fee.'], size: 184,
+    lines: ['No job', 'won,', 'no fee.'], size: 142,
+    quote: '16 instructions since May, and I’ve not done any selling on one of them.',
+    credit: 'Mike Perring, PW Surveyors',
     body: 'We call, quote and book your enquiries. You only pay once the survey is completed.' },
   { slug: 'Ad-10-Paid-When-Paid', name: 'We get paid when you get paid',
-    lines: ['We get paid', 'when you', 'get paid.'], size: 130,
+    lines: ['We get paid', 'when you', 'get paid.'], size: 106,
+    quote: 'We have doubled our sales conversion rate.',
+    credit: 'Martin Dennis, Kingsley Surveyors',
     body: 'Our fee comes out of the work you win. We don’t earn unless you do.' },
   { slug: 'Ad-11-Zero-To-Find-Out', name: '£0 to find out if this works',
-    lines: ['£0 to find', 'out if this', 'works.'], size: 133,
+    lines: ['£0 to find', 'out if this', 'works.'], size: 110,
+    quote: 'Would highly recommend them to grow your business.',
+    credit: 'Graham Eaton, Property Surveying Services',
     body: 'No set-up fee, no retainer. A percentage of the work we win you, invoiced after the job.' },
   { slug: 'Ad-12-Nothing-Up-Front', name: 'Nothing up front, ever',
-    lines: ['Nothing', 'up front.', 'Ever.'], size: 160,
+    lines: ['Nothing', 'up front.', 'Ever.'], size: 128,
+    quote: 'Followed up all surveying leads quickly and kept me advised of progress.',
+    credit: 'Steven Pollock, Trustpilot',
     body: 'No set-up fee, no retainer, nothing monthly. A percentage of the work we win you, invoiced after the job.' },
 ];
 
 const SIZES = [
-  { name: 'Square',   ratio: '1:1',  w: 1080, h: 1080, pad: '80px',             bump: 0,  body: 36 },
-  { name: 'Portrait', ratio: '4:5',  w: 1080, h: 1350, pad: '80px',             bump: 24, body: 40 },
-  { name: 'Story',    ratio: '9:16', w: 1080, h: 1920, pad: '270px 80px 400px', bump: 24, body: 40 },
+  { name: 'Square',   ratio: '1:1',  w: 1080, h: 1080, pad: '80px',             bump: 0,  body: 36, quote: 34, credit: 25 },
+  { name: 'Portrait', ratio: '4:5',  w: 1080, h: 1350, pad: '80px',             bump: 22, body: 40, quote: 38, credit: 27 },
+  { name: 'Story',    ratio: '9:16', w: 1080, h: 1920, pad: '270px 80px 400px', bump: 22, body: 40, quote: 38, credit: 27 },
 ];
 
 const FONTS = target === 'canvas'
@@ -41,6 +49,16 @@ const MARK = target === 'canvas'
   : '<x-import component-from-global-scope="Incrementally.Wordmark" size="lg" src="img/logo-wordmark.webp" width="1033" height="200"></x-import>';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/* A one-line proof point under the headline, lifted from the landing page,
+   with a lime rule so it reads as a quote and not as more headline. */
+function testimonial(ad, sz) {
+  if (!ad.quote) return '';
+  return `<div style="margin-top: 40px; display: flex; gap: 22px; align-items: stretch;">`
+    + `<div style="width: 5px; flex: none; background: var(--signal); border-radius: 3px;"></div>`
+    + `<div><p style="margin: 0; font-size: ${sz.quote}px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; color: var(--ink);">\u201c${esc(ad.quote)}\u201d</p>`
+    + `<p style="margin: 12px 0 0; font-size: ${sz.credit}px; line-height: 1.2; font-weight: 500; letter-spacing: 0; color: var(--ink-faint);">${esc(ad.credit)}</p></div></div>`;
+}
 
 function headline(ad, fontSize) {
   const last = ad.lines.length - 1;
@@ -78,7 +96,7 @@ body{margin:0}
 <div style="zoom: 1.4; color: var(--ink);">${MARK}</div>
 </div>
 <div style="position: relative;">
-<p style="margin: 0 0 24px; font-family: var(--font-display); font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--signal-text);">Building surveyors:</p>${headline(ad, ad.size + sz.bump)}
+<p style="margin: 0 0 24px; font-family: var(--font-display); font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--signal-text);">Building surveyors:</p>${headline(ad, ad.size + sz.bump)}${testimonial(ad, sz)}
 </div>
 <div style="position: relative;">
 <p style="margin: 0; max-width: 840px; font-size: ${sz.body}px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-muted);">${esc(ad.body)}</p>
