@@ -335,9 +335,10 @@
           props.eyebrow ? h('div', null, h(Eyebrow, { live: props.live !== false, tone: 'signal' }, props.eyebrow)) : null,
           h('h1', { className: 'inc-display-1' }, headlineParts(props.headline, props.highlight)),
           props.subhead ? h('p', { className: 'inc-body-lg inc-hero__sub' }, props.subhead) : null,
-          props.proof ? h('ul', { className: 'inc-hero__proof' }, props.proof.map(function (p, i) { return h('li', { key: i }, h(Icon, { name: 'check', size: 16 }), p); })) : null),
+          props.proof && !props.proofBelow ? h('ul', { className: 'inc-hero__proof' }, props.proof.map(function (p, i) { return h('li', { key: i }, h(Icon, { name: 'check', size: 16 }), p); })) : null),
         h('div', { className: 'inc-hero__form' }, props.children,
-          props.image ? h('div', { className: 'inc-hero__media' }, h('img', { src: props.image.src || props.image, alt: props.image.alt || '', loading: 'lazy' })) : null)));
+          props.image ? h('div', { className: 'inc-hero__media' }, h('img', { src: props.image.src || props.image, alt: props.image.alt || '', loading: 'lazy' })) : null),
+        props.proof && props.proofBelow ? h('ul', { className: 'inc-hero__proof' }, props.proof.map(function (p, i) { return h('li', { key: i }, h(Icon, { name: 'check', size: 16 }), p); })) : null));
   }
 
   function ProofStrip(props) {
@@ -515,17 +516,18 @@
     landing: {
       hero: {
         layout: 'stack',
-        eyebrow: 'For Building Surveyors looking to win more instructions in 2027',
-        headline: 'Win more surveys from the leads you’re already paying for, without being tied to your phone',
-        highlight: 'without',
-        subhead: 'Comparison-site leads go to whoever calls first. Our trained closers ring every one of yours within five minutes, quote it properly and book the survey straight into your diary. No retainer, no upfront fees: you pay only when we deliver.',
-        proof: ['40+ surveyors already trust us to deliver', '13–25% of leads turned into instructions (industry average: around 5%)', 'Every lead called in under 5 minutes', 'All leads handled by real humans based in the UK']
+        eyebrow: 'For UK building surveyors',
+        headline: 'You only pay when the survey is in your diary',
+        highlight: 'only pay',
+        subhead: 'We call every enquiry within five minutes, quote it properly and put the survey in your diary. No retainer, no upfront fees.',
+        proofBelow: true,
+        proof: ['13–25% of leads become instructions (industry average: 5%)', 'Every lead called in under 5 minutes', '40+ UK surveying firms already with us']
       },
       form: {
         questions: [
           { id: 'pays', question: 'Do you currently pay for leads from comparison sites?', hint: 'Quote-matching sites, directories or any feed you pay per lead for.', layout: 'grid', options: [{ label: 'Yes', value: 'yes' }, { label: 'Not yet', value: 'no' }] },
           { id: 'volume', question: 'Roughly how many leads do you get a month?', layout: 'stack', options: [{ label: 'Under 20' }, { label: '20 to 50' }, { label: '50 to 150' }, { label: 'More than 150' }] },
-          { id: 'pain', question: 'What’s the biggest problem with them right now?', layout: 'stack', options: [{ label: 'We’re slow to call them back' }, { label: 'We call, but they’ve already booked elsewhere' }, { label: 'We can’t handle the volume' }, { label: 'Something else' }] }
+          { id: 'pain', question: 'What’s the biggest problem right now?', layout: 'stack', options: [{ label: 'We’re slow to call them back' }, { label: 'We call, but they’ve already booked elsewhere' }, { label: 'No time to chase them while we’re on site' }, { label: 'We’re not getting enough enquiries' }, { label: 'Something else' }] }
         ],
         quote: { text: '16 instructions since May, and I’ve not done any selling on one of them.', name: 'Mike Perring', role: 'PW Surveyors' },
         details: {
@@ -660,7 +662,7 @@
     var L = c.landing;
     return h('div', { className: cx('inc-page', props.sticky !== false && 'inc-page--sticky', props.className) },
       h(TopBar, { note: c.brand.topbarNote, cta: c.brand.topbarCta, logo: c.brand.logo }),
-      h(Hero, { eyebrow: L.hero.eyebrow, headline: L.hero.headline, highlight: L.hero.highlight, subhead: L.hero.subhead, proof: L.hero.proof, image: L.hero.image, layout: L.hero.layout },
+      h(Hero, { eyebrow: L.hero.eyebrow, headline: L.hero.headline, highlight: L.hero.highlight, subhead: L.hero.subhead, proof: L.hero.proof, proofBelow: L.hero.proofBelow, image: L.hero.image, layout: L.hero.layout },
         h(LeadForm, merge(L.form, { id: 'fit', onSubmit: props.onSubmit, scrollOnStep: props.scrollOnStep }))),
       L.logos ? h(Section, { tight: true }, h(LogoStrip, L.logos)) : null,
       h(Section, { tight: true }, h(ProofStrip, { items: L.proof })),
