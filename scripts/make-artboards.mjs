@@ -12,31 +12,31 @@ const OUT = outDir || '/tmp/claude-0/s/560204303609/scratchpad/adrender/project'
 
 const ADS = [
   { slug: 'Ad-9-No-Fee', name: 'No job won, no fee',
-    lines: ['No job', 'won,', 'no fee.'], size: 142,
+    lines: ['No job', 'won,', 'no fee.'], size: 162,
     quote: '16 instructions since May, and I’ve not done any selling on one of them.',
     credit: 'Mike Perring, PW Surveyors',
-    body: 'We call, quote and book your enquiries. You only pay once the survey is completed.' },
+    cta: 'See if you qualify' },
   { slug: 'Ad-10-Paid-When-Paid', name: 'We get paid when you get paid',
-    lines: ['We get paid', 'when you', 'get paid.'], size: 106,
+    lines: ['We get paid', 'when you', 'get paid.'], size: 120,
     quote: 'We have doubled our sales conversion rate.',
     credit: 'Martin Dennis, Kingsley Surveyors',
-    body: 'Our fee comes out of the work you win. We don’t earn unless you do.' },
+    cta: 'See if you qualify' },
   { slug: 'Ad-11-Zero-To-Find-Out', name: '£0 to find out if this works',
-    lines: ['£0 to find', 'out if this', 'works.'], size: 110,
+    lines: ['£0 to find', 'out if this', 'works.'], size: 124,
     quote: 'Would highly recommend them to grow your business.',
     credit: 'Graham Eaton, Property Surveying Services',
-    body: 'No set-up fee, no retainer. A percentage of the work we win you, invoiced after the job.' },
+    cta: 'See if you qualify' },
   { slug: 'Ad-12-Nothing-Up-Front', name: 'Nothing up front, ever',
-    lines: ['Nothing', 'up front.', 'Ever.'], size: 128,
+    lines: ['Nothing', 'up front.', 'Ever.'], size: 146,
     quote: 'Followed up all surveying leads quickly and kept me advised of progress.',
     credit: 'Steven Pollock, Trustpilot',
-    body: 'No set-up fee, no retainer, nothing monthly. A percentage of the work we win you, invoiced after the job.' },
+    cta: 'See if you qualify' },
 ];
 
 const SIZES = [
-  { name: 'Square',   ratio: '1:1',  w: 1080, h: 1080, pad: '80px',             bump: 0,  body: 36, quote: 34, credit: 25 },
-  { name: 'Portrait', ratio: '4:5',  w: 1080, h: 1350, pad: '80px',             bump: 22, body: 40, quote: 38, credit: 27 },
-  { name: 'Story',    ratio: '9:16', w: 1080, h: 1920, pad: '270px 80px 400px', bump: 22, body: 40, quote: 38, credit: 27 },
+  { name: 'Square',   ratio: '1:1',  w: 1080, h: 1080, pad: '80px',             bump: 0,  quote: 34, credit: 25, cta: 38, ctaPad: '28px 46px' },
+  { name: 'Portrait', ratio: '4:5',  w: 1080, h: 1350, pad: '80px',             bump: 22, quote: 38, credit: 27, cta: 42, ctaPad: '32px 52px' },
+  { name: 'Story',    ratio: '9:16', w: 1080, h: 1920, pad: '270px 80px 400px', bump: 22, quote: 38, credit: 27, cta: 42, ctaPad: '32px 52px' },
 ];
 
 const FONTS = target === 'canvas'
@@ -99,7 +99,7 @@ body{margin:0}
 <p style="margin: 0 0 24px; font-family: var(--font-display); font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: var(--signal-text);">Building surveyors:</p>${headline(ad, ad.size + sz.bump)}${testimonial(ad, sz)}
 </div>
 <div style="position: relative;">
-<p style="margin: 0; max-width: 840px; font-size: ${sz.body}px; line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-muted);">${esc(ad.body)}</p>
+<span style="display: inline-flex; align-items: center; gap: 18px; background: var(--signal); color: var(--on-signal); font-family: var(--font-display); font-weight: 700; font-size: ${sz.cta}px; letter-spacing: -0.02em; line-height: 1; padding: ${sz.ctaPad}; border-radius: 999px;">${esc(ad.cta)} <span aria-hidden="true">\u2192</span></span>
 </div>
 </div>
 </x-dc>
@@ -115,5 +115,44 @@ return {};
 `);
     made++;
   }
+}
+for (const sz of SIZES) {
+  const title = `Backplate \u00b7 branding only \u00b7 ${sz.ratio}`;
+  fs.writeFileSync(path.join(OUT, `Backplate-${sz.name}.dc.html`), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${esc(title)}</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/incrementally/tokens.css">
+<link rel="stylesheet" href="ds/incrementally/components/bundle.css">
+<script src="ds/incrementally/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+${FONTS}
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div data-theme="dark" style="position: relative; overflow: hidden; width: ${sz.w}px; height: ${sz.h}px; box-sizing: border-box; padding: ${sz.pad}; display: flex; flex-direction: column; justify-content: flex-start; background: var(--ground); color: var(--ink); font-family: var(--font-body);">
+<div aria-hidden="true" style="position: absolute; width: 1000px; height: 1000px; left: -320px; top: -420px; border-radius: 50%; background: radial-gradient(circle at 45% 45%, var(--glow-a) 0%, transparent 68%); filter: blur(90px); pointer-events: none;"></div>
+<div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px;">
+<div style="zoom: 1.4; color: var(--ink);">${MARK}</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":${sz.w},"height":${sz.h}}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
+`);
+  made++;
 }
 console.log(target, 'artboards written:', made, '->', OUT);
