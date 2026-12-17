@@ -517,11 +517,11 @@
       hero: {
         layout: 'stack',
         eyebrow: 'For UK building surveyors',
-        headline: 'You only pay when the survey is in your diary',
+        headline: 'You only pay once the survey is completed',
         highlight: 'only pay',
         subhead: 'We call every enquiry within five minutes, quote it properly and put the survey in your diary. No retainer, no upfront fees.',
         proofBelow: true,
-        proof: ['13–25% of leads become instructions (industry average: 5%)', 'Every lead called in under 5 minutes', '40+ UK surveying firms already with us']
+        proof: ['Nothing to pay if the survey cancels', '13–25% of leads become instructions (industry average: 5%)', 'Every lead called in under 5 minutes', '40+ UK surveying firms already with us']
       },
       form: {
         questions: [
@@ -577,7 +577,7 @@
           { icon: 'bolt', title: 'First to call, every time', body: 'Shared leads go to whoever gets there first. We get there in minutes, even when you’re mid-survey.' },
           { icon: 'calendar', title: 'Booked, not just answered', body: 'We don\u2019t hand you a warm lead to chase. A closer quotes it properly (surveyors with the team see up to 22% higher price per job) and confirms the survey in your calendar.' },
           { icon: 'phone', title: 'Off the phone, on the job', body: 'No more pulling over to return a missed call. Your day stays on site. The team does the rest.' },
-          { icon: 'pound', title: 'Pay only for work we win', body: 'No retainer, no set-up fee. A percentage of the surveys we book, invoiced after the job.' }
+          { icon: 'pound', title: 'Pay only for work that completes', body: 'No retainer, no set-up fee. A percentage of each survey you complete, invoiced after the job. If it cancels, there is nothing to pay.' }
         ],
         image: { src: '/_blob/2c79ccda551eb3493f9accc62a372f55', alt: 'A building surveyor on a residential job site' }
       },
@@ -585,8 +585,8 @@
         eyebrow: 'The deal',
         headline: 'No retainer. No upfront fees. A cut of the work we win you.',
         body: 'We only make money when you do, so we only take on firms where the numbers work. If your lead flow isn’t a fit, we’ll tell you on the first call.',
-        terms: ['No set-up fee or monthly retainer', 'Straightforward terms, agreed up front', 'A fixed percentage of each survey we book', 'Invoiced after the job, not before'],
-        aside: { eyebrow: 'Cost to start today', value: '£0', label: 'Nothing up front. Nothing monthly.', note: 'You pay a percentage of each survey we book, invoiced after the job. The percentage is agreed on the call and written into a one-page agreement.' },
+        terms: ['No set-up fee or monthly retainer', 'Straightforward terms, agreed up front', 'A fixed percentage of each survey you complete', 'Invoiced after the job, not before', 'Nothing to pay if the survey cancels'],
+        aside: { eyebrow: 'Cost to start today', value: '£0', label: 'Nothing up front. Nothing monthly.', note: 'You pay a percentage of each survey you complete, invoiced after the job. If a booking cancels, you pay nothing. The percentage is agreed on the call and written into a one-page agreement.' },
         cta: { label: 'Check if we’re a fit', href: '#fit' }
       },
       dashboards: {
@@ -611,8 +611,9 @@
         headline: 'Things surveyors ask before they start.',
         items: [
           { q: 'Our leads are technical. Can a generalist handle them?', a: 'The team only works with RICS residential and party wall surveyors, so the first call is familiar ground. Anything genuinely technical is handed to you in the handover email before a number is given.' },
-          { q: 'What does it cost?', a: 'Nothing up front: no set-up fee, no retainer. We take a commission on each job we close for you and get paid on outcome only.' },
-          { q: 'Am I tied into a long contract?', a: 'No. We work on a simple agreement with straightforward terms, and we only get paid when we book you work. If it isn\u2019t delivering, it isn\u2019t costing you.' },
+          { q: 'What does it cost?', a: 'Nothing up front: no set-up fee, no retainer. We take a commission on each survey you complete, so we are paid on outcome only.' },
+          { q: 'What if a survey you book for us cancels?', a: 'Then you pay nothing. The fee is triggered by the job completing, not by it going in the diary, and we invoice after the work is done. A cancelled or withdrawn survey costs you nothing.' },
+          { q: 'Am I tied into a long contract?', a: 'No. We work on a simple agreement with straightforward terms, and we only get paid on surveys you actually complete. If it isn\u2019t delivering, it isn\u2019t costing you.' },
           { q: 'What about leads that come by phone, not email?', a: 'Calls route to the team in the hours your leads come in, and leads without a phone number are chased by email. Every lead is followed up for at least two weeks before we call it lost.' },
           { q: 'What if the prospect asks about pricing we haven\u2019t set?', a: 'We quote from the price list you give us. Anything outside it goes to you before a figure is quoted.' },
           { q: 'Won\u2019t this feel impersonal?', a: 'Each lead gets a real conversation, not a script, and you get a handover email with the customer, the property and the estate agent so the job starts warm.' }
