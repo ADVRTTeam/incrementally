@@ -519,7 +519,7 @@
         eyebrow: 'For UK building surveyors',
         headline: 'You only pay once the survey is completed',
         highlight: 'only pay',
-        subhead: 'We call every enquiry within five minutes, quote it properly and put the survey in your diary. No retainer, no upfront fees.',
+        subhead: 'We call all of your leads within five minutes, quote them properly and book the survey in your diary. No retainer, no risk, no upfront fees.',
         proofBelow: true,
         proof: ['Nothing to pay if the survey cancels', '13–25% of leads become instructions (industry average: 5%)', 'Every lead called in under 5 minutes', '40+ UK surveying firms already with us']
       },
