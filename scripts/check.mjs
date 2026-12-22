@@ -54,6 +54,7 @@ await page.screenshot({ path: path.join(out, 'funnel-1-modal.png') });
 await page.locator('.inc-form-modal').getByRole('radio', { name: '20 to 50' }).click();
 await page.locator('.inc-form-modal').getByRole('radio', { name: /slow to call/ }).click();
 await page.locator('.inc-form-modal').getByLabel('Your name').fill('Test Surveyor');
+await page.locator('.inc-form-modal').getByLabel('Company name').fill('Test Surveyors Ltd');
 await page.locator('.inc-form-modal').getByLabel('Work email address').fill('test@example.co.uk');
 await page.locator('.inc-form-modal').getByLabel('Mobile number').fill('07700900000');
 const lastStep = await page.locator('.inc-form-modal .inc-stepbar__meta').innerText();

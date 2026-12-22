@@ -50,7 +50,7 @@
   function leadBody(payload) {
     var a = payload.answers || {}, d = payload.details || {}, at = payload.attribution || {};
     var body = {
-      name: d.name || '', email: d.email || '', phone: d.phone || '',
+      name: d.name || '', company: d.company || '', email: d.email || '', phone: d.phone || '',
       pays: a.pays || '', volume: a.volume || '', pain: a.pain || '',
       page: payload.page || '', submitted_at: payload.submittedAt || '',
       landing_page: at.landing_page || '', referrer: at.referrer || '',
