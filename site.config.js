@@ -10,7 +10,9 @@ window.INC_CONFIG = {
 
      leadEndpoint relays through a Netlify function (netlify/functions/lead.mts), which fans the same
      body out to every destination it finds in the env vars LEAD_WEBHOOK_URL (Zapier) and
-     PARTNER_WEBHOOK_URL (the Incrementally app). Each is optional and they are independent: one failing
+     PARTNER_WEBHOOK_URL (the Incrementally app). Where an endpoint reads its credential from a header
+     rather than the URL, set the matching LEAD_WEBHOOK_TOKEN / PARTNER_WEBHOOK_TOKEN and it is sent as
+     Authorization: Bearer. Each is optional and they are independent: one failing
      or timing out does not stop the other, and never costs the booking. Destinations stay out of the
      page source, so a URL carrying a token is not readable by visitors, and a browser blocker cannot
      drop the request. To add another, add it to DESTINATIONS in the function. Set '' to turn the relay

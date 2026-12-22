@@ -3,8 +3,8 @@
    source, and the requests leave the server rather than the browser, where a blocker could drop them. */
 
 const DESTINATIONS = [
-  { name: 'automation', env: 'LEAD_WEBHOOK_URL' },
-  { name: 'partner', env: 'PARTNER_WEBHOOK_URL' }
+  { name: 'automation', env: 'LEAD_WEBHOOK_URL', tokenEnv: 'LEAD_WEBHOOK_TOKEN' },
+  { name: 'partner', env: 'PARTNER_WEBHOOK_URL', tokenEnv: 'PARTNER_WEBHOOK_TOKEN' }
 ];
 
 /* The browser waits for this response before redirecting to the booking page, so a destination that
@@ -13,7 +13,7 @@ const TIMEOUT_MS = 6000;
 
 export default async (req: Request) => {
   const targets = DESTINATIONS
-    .map((d) => ({ ...d, url: Netlify.env.get(d.env) }))
+    .map((d) => ({ ...d, url: Netlify.env.get(d.env), token: Netlify.env.get(d.tokenEnv) }))
     .filter((d): d is typeof d & { url: string } => !!d.url);
 
   if (!targets.length) {
@@ -36,7 +36,12 @@ export default async (req: Request) => {
     try {
       const sent = await fetch(t.url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          /* Some endpoints read the credential from a header rather than the URL. Set the matching
+             *_TOKEN env var when they do; leave it unset and nothing extra is sent. */
+          ...(t.token ? { Authorization: `Bearer ${t.token}` } : {})
+        },
         body,
         signal: AbortSignal.timeout(TIMEOUT_MS)
       });
