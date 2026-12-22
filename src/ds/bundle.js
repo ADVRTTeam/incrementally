@@ -205,7 +205,16 @@
       var errs = validate(details.fields || [], values);
       setErrors(errs);
       if (errs) { return; }
-      var payload = { answers: answers, details: values };
+      var labels = {}, chosen = {};
+      questions.forEach(function (q) {
+        labels[q.id] = q.question;
+        /* The stored answer is the option's value ('no'); the partner CRM should show what was
+           actually clicked ('Not yet'), which is not the same thing. */
+        (q.options || []).forEach(function (o) {
+          if ((o.value !== undefined ? o.value : o.label) === answers[q.id]) { chosen[q.id] = o.label; }
+        });
+      });
+      var payload = { answers: answers, details: values, questionLabels: labels, answerLabels: chosen };
       var result = props.onSubmit ? props.onSubmit(payload) : null;
       if (result && typeof result.then === 'function') {
         setBusy(true);

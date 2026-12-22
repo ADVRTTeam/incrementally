@@ -54,7 +54,10 @@
       pays: a.pays || '', volume: a.volume || '', pain: a.pain || '',
       page: payload.page || '', submitted_at: payload.submittedAt || '',
       landing_page: at.landing_page || '', referrer: at.referrer || '',
-      fbp: cookie('_fbp'), fbc: cookie('_fbc')
+      fbp: cookie('_fbp'), fbc: cookie('_fbc'),
+      /* Stripped before the automation hook; the partner CRM labels each answer with its question. */
+      question_labels: payload.questionLabels || {},
+      answer_labels: payload.answerLabels || {}
     };
     TAG_KEYS.forEach(function (k) { body[k] = at[k] || ''; });
     return body;
@@ -89,7 +92,9 @@
   var opts = { start: app.getAttribute('data-start') || undefined };
   if (page === 'landing') {
     opts.onSubmit = function (data) {
-      var payload = { answers: data.answers || {}, details: data.details || {}, attribution: attribution(), page: window.location.href, submittedAt: new Date().toISOString() };
+      var payload = { answers: data.answers || {}, details: data.details || {},
+        questionLabels: data.questionLabels || {}, answerLabels: data.answerLabels || {},
+        attribution: attribution(), page: window.location.href, submittedAt: new Date().toISOString() };
       try { window.sessionStorage.setItem('inc.lead', JSON.stringify(payload)); } catch (e) { /* private mode */ }
       var lead = track('Lead', { email: payload.details.email, phone: payload.details.phone, name: payload.details.name });
       var next = cfg.bookingUrl || '/book/'; /* '' restores the built-in /book/ then /thanks/ flow */

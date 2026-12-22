@@ -2,9 +2,48 @@
    Destinations live in env vars, so their URLs (and any token inside one) never appear in the page
    source, and the requests leave the server rather than the browser, where a blocker could drop them. */
 
+type Lead = Record<string, any>;
+
+/* The automation hook stores leads as they arrive. Only the label maps are dropped: they exist to label
+   the answers for the partner CRM, and would just add noise to the sheet. */
+function forAutomation(lead: Lead): Lead {
+  const { question_labels, answer_labels, ...rest } = lead;
+  return rest;
+}
+
+/* The partner CRM takes "leads for us": a surveying firm that wants to work with Incrementally. Its
+   schema is name / email / phone / company plus a lead_id, and it keeps any other field as a note under
+   the name we give it, so each answer goes under the question that was asked.
+   See https://incrementally.io/partner-guide */
+const NOTE_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+  'fb_placement', 'landing_page'];
+
+/* Their dedup key, so the same submission can never land twice. Allowed: letters, digits, _ . : - */
+function leadId(lead: Lead): string {
+  const stamp = String(lead.submitted_at || '').replace(/[^0-9]/g, '').slice(0, 14) || 'na';
+  const seed = String(lead.email || '');
+  let h = 0;
+  for (let i = 0; i < seed.length; i++) { h = (h * 31 + seed.charCodeAt(i)) >>> 0; }
+  return `START-${stamp}-${h.toString(36)}`;
+}
+
+function forPartner(lead: Lead): Lead {
+  const out: Lead = { lead_id: leadId(lead) };
+  for (const k of ['name', 'email', 'phone', 'company']) { if (lead[k]) { out[k] = lead[k]; } }
+  const labels: Record<string, string> = lead.question_labels || {};
+  const chosen: Record<string, string> = lead.answer_labels || {};
+  for (const id of Object.keys(labels)) {
+    const answer = chosen[id] || lead[id];
+    if (answer) { out[labels[id]] = answer; }
+  }
+  /* Skip blanks: every key sent becomes a note on their lead, and empty ones only clutter it. */
+  for (const k of NOTE_KEYS) { if (lead[k]) { out[k] = lead[k]; } }
+  return out;
+}
+
 const DESTINATIONS = [
-  { name: 'automation', env: 'LEAD_WEBHOOK_URL', tokenEnv: 'LEAD_WEBHOOK_TOKEN', headerEnv: 'LEAD_WEBHOOK_AUTH_HEADER' },
-  { name: 'partner', env: 'PARTNER_WEBHOOK_URL', tokenEnv: 'PARTNER_WEBHOOK_TOKEN', headerEnv: 'PARTNER_WEBHOOK_AUTH_HEADER' }
+  { name: 'automation', env: 'LEAD_WEBHOOK_URL', tokenEnv: 'LEAD_WEBHOOK_TOKEN', headerEnv: 'LEAD_WEBHOOK_AUTH_HEADER', shape: forAutomation },
+  { name: 'partner', env: 'PARTNER_WEBHOOK_URL', tokenEnv: 'PARTNER_WEBHOOK_TOKEN', headerEnv: 'PARTNER_WEBHOOK_AUTH_HEADER', shape: forPartner }
 ];
 
 /* The browser waits for this response before redirecting to the booking page, so a destination that
@@ -36,7 +75,7 @@ export default async (req: Request) => {
     return Response.json({ ok: false, error: 'expected a JSON body' }, { status: 400 });
   }
 
-  const body = JSON.stringify({ ...lead, received_at: new Date().toISOString() });
+  const stamped = { ...lead, received_at: new Date().toISOString() };
 
   const results = await Promise.all(targets.map(async (t) => {
     try {
@@ -50,7 +89,7 @@ export default async (req: Request) => {
              *_TOKEN unset and nothing extra is sent. */
           ...(t.token ? { [t.header]: t.token } : {})
         },
-        body,
+        body: JSON.stringify(t.shape(stamped)),
         signal: AbortSignal.timeout(TIMEOUT_MS)
       });
       if (sent.ok) { return { name: t.name, ok: true, status: sent.status }; }
