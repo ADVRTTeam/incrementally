@@ -3,8 +3,8 @@
    source, and the requests leave the server rather than the browser, where a blocker could drop them. */
 
 const DESTINATIONS = [
-  { name: 'automation', env: 'LEAD_WEBHOOK_URL', tokenEnv: 'LEAD_WEBHOOK_TOKEN' },
-  { name: 'partner', env: 'PARTNER_WEBHOOK_URL', tokenEnv: 'PARTNER_WEBHOOK_TOKEN' }
+  { name: 'automation', env: 'LEAD_WEBHOOK_URL', tokenEnv: 'LEAD_WEBHOOK_TOKEN', headerEnv: 'LEAD_WEBHOOK_AUTH_HEADER' },
+  { name: 'partner', env: 'PARTNER_WEBHOOK_URL', tokenEnv: 'PARTNER_WEBHOOK_TOKEN', headerEnv: 'PARTNER_WEBHOOK_AUTH_HEADER' }
 ];
 
 /* The browser waits for this response before redirecting to the booking page, so a destination that
@@ -13,7 +13,13 @@ const TIMEOUT_MS = 6000;
 
 export default async (req: Request) => {
   const targets = DESTINATIONS
-    .map((d) => ({ ...d, url: Netlify.env.get(d.env), token: Netlify.env.get(d.tokenEnv) }))
+    .map((d) => ({
+      ...d,
+      url: Netlify.env.get(d.env),
+      token: Netlify.env.get(d.tokenEnv),
+      /* Endpoints differ on where the credential goes: X-API-Key, X-Secret-Key, Authorization, ... */
+      header: Netlify.env.get(d.headerEnv) || 'Authorization'
+    }))
     .filter((d): d is typeof d & { url: string } => !!d.url);
 
   if (!targets.length) {
@@ -39,8 +45,10 @@ export default async (req: Request) => {
         headers: {
           'Content-Type': 'application/json',
           /* Some endpoints read the credential from a header rather than the URL. Set the matching
-             *_TOKEN env var when they do; leave it unset and nothing extra is sent. */
-          ...(t.token ? { Authorization: `Bearer ${t.token}` } : {})
+             *_TOKEN env var when they do, and *_AUTH_HEADER if the header is not Authorization. The
+             value is sent verbatim, so a scheme such as "Bearer " belongs in the token itself. Leave
+             *_TOKEN unset and nothing extra is sent. */
+          ...(t.token ? { [t.header]: t.token } : {})
         },
         body,
         signal: AbortSignal.timeout(TIMEOUT_MS)
