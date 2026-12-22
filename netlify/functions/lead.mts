@@ -40,8 +40,14 @@ export default async (req: Request) => {
         body,
         signal: AbortSignal.timeout(TIMEOUT_MS)
       });
-      /* Read nothing from the response: some endpoints hold the connection open after the status. */
-      return { name: t.name, ok: sent.ok, status: sent.status };
+      if (sent.ok) { return { name: t.name, ok: true, status: sent.status }; }
+      /* Only on failure, and capped, so a destination that holds the connection open cannot stall us:
+         without this a rejection is just a number, and the reason is the whole point. */
+      const detail = await Promise.race([
+        sent.text().then((t) => t.slice(0, 300)),
+        new Promise<string>((r) => setTimeout(() => r('(no body read in time)'), 1500))
+      ]).catch(() => '(body unreadable)');
+      return { name: t.name, ok: false, status: sent.status, detail };
     } catch (err) {
       return { name: t.name, ok: false, error: String(err) };
     }
